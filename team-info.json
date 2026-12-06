@@ -1,0 +1,33 @@
+{
+    "team_name": "BTS (Behind The Scenes)",
+    "students": [
+        {
+            "student_id": "k12148477",
+            "first_name": "Davyd",
+            "last_name": "Pizhuk",
+            "email": "pizhuk.david.kpi@gmail.com",
+            "github_user": "d-pizhuk"
+        },
+        {
+            "student_id": "k12226809",
+            "first_name": "Daria",
+            "last_name": "Kuklina",
+            "email": "",
+            "github_user": "peisomnoi"
+        },
+        {
+            "student_id": "k12231339",
+            "first_name": "Andrei",
+            "last_name": "Vasiliuk",
+            "email": "",
+            "github_user": "syberryhackathon2020"
+        },
+        {
+            "student_id": "k12219428",
+            "first_name": "Paul",
+            "last_name": "Poschenreither",
+            "email": "",
+            "github_user": "PaulPosch"
+        }
+    ]
+}

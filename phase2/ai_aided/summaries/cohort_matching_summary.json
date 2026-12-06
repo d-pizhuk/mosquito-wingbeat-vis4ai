@@ -1,0 +1,417 @@
+{
+  "matching_rationale": {
+    "primary_method": "1-to-1 optimal bipartite matching without replacement within identical recording session_key and |delta band_peak_hz| <= 35.0 Hz (minimizing sum of |delta band_peak_hz| among maximum-cardinality matchings). SNR is intentionally NOT matched away in the primary cohort.",
+    "why_35_hz_is_reasonable": "At 8,000 Hz / 5,200 samples, FFT bin spacing is 1.54 Hz and Slaney Mel filter center spacing across the 550-900 Hz Anopheles wingbeat band is ~22-31 Hz. A 35 Hz tolerance (~1-1.5 Mel bins, or ~4.5% relative frequency at 775 Hz) constrains pairs to the same local spectral neighborhood while retaining substantial within-session sample support.",
+    "secondary_robustness_method": "1-to-1 optimal bipartite matching without replacement across DIFFERENT sessions with |delta band_peak_hz| <= 35.0 Hz AND |delta session_snr_db| <= 2.0 dB."
+  },
+  "full_anopheles_group_sizes_local_fp32": {
+    "A->A": {
+      "n_recordings": 2963,
+      "n_sessions": 194,
+      "band_peak_hz": {
+        "n": 2963,
+        "mean": 712.367,
+        "std": 215.098,
+        "p10": 464.615,
+        "p25": 500.0,
+        "median": 744.615,
+        "p75": 827.692,
+        "p90": 964.615
+      },
+      "comb_f0_hz": {
+        "n": 2963,
+        "mean": 631.027,
+        "std": 154.836,
+        "p10": 457.52,
+        "p25": 487.793,
+        "median": 618.652,
+        "p75": 778.32,
+        "p90": 827.637
+      },
+      "session_snr_db": {
+        "n": 2963,
+        "mean": 24.223,
+        "std": 3.875,
+        "p10": 19.825,
+        "p25": 22.208,
+        "median": 24.057,
+        "p75": 26.738,
+        "p90": 29.025
+      }
+    },
+    "A->G": {
+      "n_recordings": 713,
+      "n_sessions": 179,
+      "band_peak_hz": {
+        "n": 713,
+        "mean": 800.665,
+        "std": 181.181,
+        "p10": 556.0,
+        "p25": 747.692,
+        "median": 792.308,
+        "p75": 832.308,
+        "p90": 887.692
+      },
+      "comb_f0_hz": {
+        "n": 713,
+        "mean": 747.754,
+        "std": 106.922,
+        "p10": 540.332,
+        "p25": 728.516,
+        "median": 779.297,
+        "p75": 815.43,
+        "p90": 851.27
+      },
+      "session_snr_db": {
+        "n": 713,
+        "mean": 23.618,
+        "std": 3.291,
+        "p10": 19.676,
+        "p25": 21.866,
+        "median": 23.473,
+        "p75": 25.58,
+        "p90": 27.939
+      }
+    },
+    "A->other": {
+      "n_recordings": 184,
+      "n_sessions": 108,
+      "band_peak_hz": {
+        "n": 184,
+        "mean": 677.232,
+        "std": 251.282,
+        "p10": 408.154,
+        "p25": 475.385,
+        "median": 650.769,
+        "p75": 816.923,
+        "p90": 940.154
+      },
+      "comb_f0_hz": {
+        "n": 184,
+        "mean": 590.38,
+        "std": 161.077,
+        "p10": 403.271,
+        "p25": 452.881,
+        "median": 557.617,
+        "p75": 722.778,
+        "p90": 815.088
+      },
+      "session_snr_db": {
+        "n": 184,
+        "mean": 23.267,
+        "std": 4.75,
+        "p10": 17.872,
+        "p25": 20.932,
+        "median": 23.156,
+        "p75": 26.023,
+        "p90": 28.795
+      }
+    },
+    "G->G": {
+      "n_recordings": 9261,
+      "n_sessions": 495,
+      "band_peak_hz": {
+        "n": 9261,
+        "mean": 792.5,
+        "std": 183.39,
+        "p10": 553.846,
+        "p25": 695.385,
+        "median": 803.077,
+        "p75": 850.769,
+        "p90": 1063.077
+      },
+      "comb_f0_hz": {
+        "n": 9261,
+        "mean": 722.004,
+        "std": 128.712,
+        "p10": 541.016,
+        "p25": 577.637,
+        "median": 776.855,
+        "p75": 826.172,
+        "p90": 858.398
+      },
+      "session_snr_db": {
+        "n": 9261,
+        "mean": 22.351,
+        "std": 4.016,
+        "p10": 17.47,
+        "p25": 19.951,
+        "median": 22.274,
+        "p75": 24.927,
+        "p90": 27.377
+      }
+    },
+    "G->A": {
+      "n_recordings": 521,
+      "n_sessions": 241,
+      "band_peak_hz": {
+        "n": 521,
+        "mean": 777.898,
+        "std": 211.433,
+        "p10": 500.0,
+        "p25": 687.692,
+        "median": 772.308,
+        "p75": 838.462,
+        "p90": 1027.692
+      },
+      "comb_f0_hz": {
+        "n": 521,
+        "mean": 689.994,
+        "std": 138.815,
+        "p10": 487.305,
+        "p25": 531.738,
+        "median": 737.793,
+        "p75": 801.27,
+        "p90": 840.82
+      },
+      "session_snr_db": {
+        "n": 521,
+        "mean": 22.221,
+        "std": 4.154,
+        "p10": 17.146,
+        "p25": 19.508,
+        "median": 22.102,
+        "p75": 24.949,
+        "p90": 27.431
+      }
+    },
+    "G->other": {
+      "n_recordings": 112,
+      "n_sessions": 88,
+      "band_peak_hz": {
+        "n": 112,
+        "mean": 743.544,
+        "std": 255.566,
+        "p10": 496.0,
+        "p25": 560.0,
+        "median": 685.385,
+        "p75": 841.538,
+        "p90": 1144.154
+      },
+      "comb_f0_hz": {
+        "n": 112,
+        "mean": 628.749,
+        "std": 136.221,
+        "p10": 480.225,
+        "p25": 548.34,
+        "median": 598.145,
+        "p75": 735.84,
+        "p90": 826.953
+      },
+      "session_snr_db": {
+        "n": 112,
+        "mean": 22.304,
+        "std": 6.612,
+        "p10": 16.637,
+        "p25": 19.439,
+        "median": 22.705,
+        "p75": 25.529,
+        "p90": 29.74
+      }
+    }
+  },
+  "primary_within_session_freq_matched": {
+    "tolerance_band_peak_hz": 35.0,
+    "original_A_to_G_count": 713,
+    "original_A_to_A_count": 2963,
+    "matched_pairs_count": 507,
+    "matched_recordings_total": 1014,
+    "matched_pairs_both_pred_consistent": 449,
+    "unmatched_A_to_G_count": 206,
+    "unmatched_A_to_G_reason_no_correct_in_session": 0,
+    "unmatched_A_to_G_reason_freq_tolerance_or_fewer_corrects": 206,
+    "unmatched_A_to_A_count": 2456,
+    "represented_sessions_count": 167,
+    "total_arabiensis_sessions_with_A_to_G": 179,
+    "pair_abs_band_peak_diff_hz": {
+      "mean": 10.526,
+      "median": 7.692,
+      "p90": 26.154,
+      "max": 33.846
+    },
+    "pair_abs_comb_f0_diff_hz": {
+      "mean": 23.295,
+      "median": 11.23,
+      "p90": 32.715
+    },
+    "pair_signed_snr_diff_ag_minus_aa_db": {
+      "mean": 0.04,
+      "median": 0.358,
+      "iqr": 5.751
+    },
+    "matched_A_to_G_distributions": {
+      "band_peak_hz": {
+        "n": 507,
+        "mean": 767.101,
+        "std": 118.576,
+        "p10": 549.231,
+        "p25": 743.846,
+        "median": 786.154,
+        "p75": 820.0,
+        "p90": 854.462
+      },
+      "comb_f0_hz": {
+        "n": 507,
+        "mean": 753.383,
+        "std": 103.26,
+        "p10": 538.379,
+        "p25": 739.502,
+        "median": 782.715,
+        "p75": 812.256,
+        "p90": 846.777
+      },
+      "session_snr_db": {
+        "n": 507,
+        "mean": 23.563,
+        "std": 3.414,
+        "p10": 19.364,
+        "p25": 21.811,
+        "median": 23.46,
+        "p75": 25.655,
+        "p90": 27.956
+      },
+      "local_confidence": {
+        "n": 507,
+        "mean": 0.719,
+        "std": 0.147,
+        "p10": 0.517,
+        "p25": 0.593,
+        "median": 0.73,
+        "p75": 0.851,
+        "p90": 0.914
+      }
+    },
+    "matched_A_to_A_distributions": {
+      "band_peak_hz": {
+        "n": 507,
+        "mean": 764.342,
+        "std": 119.855,
+        "p10": 539.385,
+        "p25": 744.615,
+        "median": 784.615,
+        "p75": 815.385,
+        "p90": 847.692
+      },
+      "comb_f0_hz": {
+        "n": 507,
+        "mean": 741.416,
+        "std": 112.948,
+        "p10": 517.676,
+        "p25": 731.689,
+        "median": 777.832,
+        "p75": 809.326,
+        "p90": 839.551
+      },
+      "session_snr_db": {
+        "n": 507,
+        "mean": 23.523,
+        "std": 3.36,
+        "p10": 19.553,
+        "p25": 21.759,
+        "median": 23.041,
+        "p75": 25.672,
+        "p90": 28.036
+      },
+      "local_confidence": {
+        "n": 507,
+        "mean": 0.8,
+        "std": 0.153,
+        "p10": 0.555,
+        "p25": 0.681,
+        "median": 0.847,
+        "p75": 0.93,
+        "p90": 0.97
+      }
+    },
+    "unmatched_A_to_G_representativeness_comparison": {
+      "band_peak_hz": {
+        "n": 206,
+        "mean": 883.271,
+        "std": 263.471,
+        "p10": 573.846,
+        "p25": 754.231,
+        "median": 818.462,
+        "p75": 892.692,
+        "p90": 1431.538
+      },
+      "comb_f0_hz": {
+        "n": 206,
+        "mean": 733.901,
+        "std": 114.266,
+        "p10": 543.945,
+        "p25": 667.236,
+        "median": 760.498,
+        "p75": 820.19,
+        "p90": 853.516
+      },
+      "session_snr_db": {
+        "n": 206,
+        "mean": 23.753,
+        "std": 2.965,
+        "p10": 20.59,
+        "p25": 21.926,
+        "median": 23.561,
+        "p75": 25.42,
+        "p90": 27.703
+      },
+      "local_confidence": {
+        "n": 206,
+        "mean": 0.748,
+        "std": 0.145,
+        "p10": 0.534,
+        "p25": 0.635,
+        "median": 0.768,
+        "p75": 0.883,
+        "p90": 0.93
+      }
+    }
+  },
+  "secondary_cross_session_freq_snr_matched": {
+    "tolerance_band_peak_hz": 35.0,
+    "tolerance_session_snr_db": 2.0,
+    "matched_pairs_count": 711,
+    "unmatched_A_to_G_count": 2,
+    "represented_A_to_G_sessions": 179,
+    "represented_A_to_A_sessions": 180,
+    "matched_A_to_G_band_peak_hz": {
+      "n": 711,
+      "mean": 801.246,
+      "std": 181.102,
+      "p10": 555.385,
+      "p25": 748.462,
+      "median": 792.308,
+      "p75": 832.308,
+      "p90": 887.692
+    },
+    "matched_A_to_A_band_peak_hz": {
+      "n": 711,
+      "mean": 800.394,
+      "std": 180.79,
+      "p10": 550.769,
+      "p25": 748.462,
+      "median": 790.769,
+      "p75": 830.769,
+      "p90": 884.615
+    },
+    "matched_A_to_G_session_snr_db": {
+      "n": 711,
+      "mean": 23.616,
+      "std": 3.271,
+      "p10": 19.687,
+      "p25": 21.87,
+      "median": 23.473,
+      "p75": 25.557,
+      "p90": 27.897
+    },
+    "matched_A_to_A_session_snr_db": {
+      "n": 711,
+      "mean": 23.632,
+      "std": 3.25,
+      "p10": 19.771,
+      "p25": 21.888,
+      "median": 23.462,
+      "p75": 25.614,
+      "p90": 27.975
+    }
+  }
+}

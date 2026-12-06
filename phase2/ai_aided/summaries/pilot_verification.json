@@ -1,0 +1,342 @@
+{
+  "pilot_note": "Step 0 verification pilot only (256 stratified test clips + 128 balanced Anopheles clips, unmatched on frequency/SNR/session). Group numbers verify pipeline mechanics and must NOT be cited as final population or matched-cohort findings.",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.1",
+      "soundfile": "0.14.0",
+      "librosa": "0.11.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "scikit-learn": "1.9.1",
+      "umap-learn": "0.6.0",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2"
+    },
+    "mps_available": false,
+    "selected_device": "cpu",
+    "checkpoint_epoch": 9,
+    "training_precision": "bf16"
+  },
+  "file_and_data_verification": {
+    "cryptographically_verified_full_files": {
+      "checkpoint_best_pt_sha256": "602984fbe3cffb177334e32312977dc69c4b07218d29900a23d9874b746dc7df",
+      "manifest_csv_sha256": "ca4d8ae34c25358dfce7f1fc1767419447c7b7c0ccfd5bf82786aa0383399fec",
+      "predictions_csv_sha256": "648eb6c20aaa9d103acd18f531927bfc7b1491345345c6f7e6f4a3760d891095",
+      "eval_test_predictions_csv_sha256": "648eb6c20aaa9d103acd18f531927bfc7b1491345345c6f7e6f4a3760d891095",
+      "predictions_csv_matches_eval_copy": true,
+      "f0_band_peak_csv_sha256": "8f508cea4ddbbc4406b651b1aacbebdfed6b55a25ac0ac2b1d17572fa6e81d19"
+    },
+    "waveforms_npy_verification": {
+      "full_file_sha256_computed": false,
+      "note": "Full 11.63 GB file SHA-256 is not recomputed here; verified exact byte size, array shape, float32 dtype against dataset_metadata.json, plus exact per-row canonical <f4 waveform_sha256 and canonical_rms against manifest.csv on all tested clips.",
+      "file_bytes": 11629945728,
+      "expected_file_bytes": 11629945728,
+      "shape": [
+        559132,
+        5200
+      ],
+      "dtype": "float32",
+      "sampled_row_verification": {
+        "rows_checked": 383,
+        "per_row_sha256_mismatches": 0,
+        "max_canonical_rms_abs_diff": 9.974659986866641e-17
+      }
+    },
+    "alignment_and_completeness": {
+      "dataset_fingerprint": "e4a8d99bb8297a7a41e134d0a8be16c786dad677999c62ab8bc6663ac6a6d491",
+      "manifest_retained_rows": 279566,
+      "test_predictions_rows_before_join": 55914,
+      "test_predictions_rows_after_join": 55914,
+      "dropped_or_invalid_rows": 0,
+      "row_idx_range": [
+        0,
+        279565
+      ],
+      "manifest_missing_sessions": 0,
+      "test_missing_sessions": 0,
+      "unique_test_sessions": 2804,
+      "raw_spectral_peak_nonfinite_count": 0,
+      "band_peak_nonfinite_count": 0,
+      "band_peak_not_ok_count": 0,
+      "local_data_metadata_json_present": false
+    }
+  },
+  "prediction_reproduction_stratified_256_cpu": {
+    "device": "cpu",
+    "n_clips": 256,
+    "seconds": 9.3021,
+    "clips_per_second": 27.5,
+    "top1_agreement_with_saved_csv": 0.99609375,
+    "top1_mismatch_count": 1,
+    "mismatch_note": "Six-class argmax predictions differ only on near-tie recordings where the top two class probabilities are close; differences may reflect numerical precision (saved run evaluated under CUDA bf16 autocast vs local CPU fp32) and execution backend.",
+    "mismatch_examples": [
+      {
+        "sample_id": "9fef2831d454cea10fe95620",
+        "true_species": "Ae. albopictus",
+        "saved_pred": "Ae. albopictus",
+        "local_fp32_pred": "An. gambiae",
+        "saved_top1_minus_top2_prob": 0.026269,
+        "local_top1_minus_top2_prob": 0.038845,
+        "saved_confidence": 0.44713,
+        "local_confidence": 0.447018
+      }
+    ],
+    "max_abs_prob_diff": 0.1402194499969483,
+    "median_abs_prob_diff": 0.00027746357955045573,
+    "mean_abs_prob_diff": 0.0029352762390241574
+  },
+  "prediction_reproduction_anopheles_128_cpu": {
+    "device": "cpu",
+    "n_clips": 128,
+    "seconds": 4.7469,
+    "clips_per_second": 27.0,
+    "top1_agreement_with_saved_csv": 0.96875,
+    "top1_mismatch_count": 4,
+    "mismatch_note": "Six-class argmax predictions differ only on near-tie recordings where the top two class probabilities are close; differences may reflect numerical precision (saved run evaluated under CUDA bf16 autocast vs local CPU fp32) and execution backend.",
+    "mismatch_examples": [
+      {
+        "sample_id": "ba087875757e2842d8e595ae",
+        "true_species": "An. gambiae",
+        "saved_pred": "An. arabiensis",
+        "local_fp32_pred": "An. gambiae",
+        "saved_top1_minus_top2_prob": 0.037738,
+        "local_top1_minus_top2_prob": 0.097126,
+        "saved_confidence": 0.448524,
+        "local_confidence": 0.483908
+      },
+      {
+        "sample_id": "76b6657b7608afe79273500f",
+        "true_species": "An. gambiae",
+        "saved_pred": "An. arabiensis",
+        "local_fp32_pred": "An. gambiae",
+        "saved_top1_minus_top2_prob": 0.096811,
+        "local_top1_minus_top2_prob": 0.093419,
+        "saved_confidence": 0.526652,
+        "local_confidence": 0.525054
+      },
+      {
+        "sample_id": "5cc4345372a1c77292eb33c5",
+        "true_species": "An. gambiae",
+        "saved_pred": "An. arabiensis",
+        "local_fp32_pred": "An. gambiae",
+        "saved_top1_minus_top2_prob": 0.075718,
+        "local_top1_minus_top2_prob": 0.054476,
+        "saved_confidence": 0.523442,
+        "local_confidence": 0.512272
+      },
+      {
+        "sample_id": "7902022894d9ed46a833c04d",
+        "true_species": "An. gambiae",
+        "saved_pred": "An. arabiensis",
+        "local_fp32_pred": "An. gambiae",
+        "saved_top1_minus_top2_prob": 0.082601,
+        "local_top1_minus_top2_prob": 0.070987,
+        "saved_confidence": 0.523073,
+        "local_confidence": 0.51662
+      }
+    ],
+    "max_abs_prob_diff": 0.1184232234954834,
+    "median_abs_prob_diff": 0.0004081379156560369,
+    "mean_abs_prob_diff": 0.009565710405998592
+  },
+  "internals_cam_cbam_verification": {
+    "device": "cpu",
+    "n_pilot_anopheles": 128,
+    "tensor_shapes_unbatched": {
+      "input_log_mel": [
+        128,
+        163
+      ],
+      "stage1": [
+        256,
+        32,
+        41
+      ],
+      "stage2_pre_cbam": [
+        512,
+        16,
+        21
+      ],
+      "stage2_post_cbam": [
+        512,
+        16,
+        21
+      ],
+      "stage3_pre_cbam": [
+        1024,
+        8,
+        11
+      ],
+      "stage3_post_cbam": [
+        1024,
+        8,
+        11
+      ],
+      "stage4": [
+        2048,
+        4,
+        6
+      ]
+    },
+    "pooled_dims": {
+      "input_mel": 128,
+      "stage1": 256,
+      "stage2_pre_cbam": 512,
+      "stage2_post_cbam": 512,
+      "stage3_pre_cbam": 1024,
+      "stage3_post_cbam": 1024,
+      "stage4": 2048
+    },
+    "cbam_shapes_unbatched": {
+      "stage2_spatial": [
+        16,
+        21
+      ],
+      "stage2_channel": [
+        512
+      ],
+      "stage3_spatial": [
+        8,
+        11
+      ],
+      "stage3_channel": [
+        1024
+      ]
+    },
+    "cbam_value_stats": {
+      "stage2_spatial": {
+        "min": 0.342009,
+        "p10": 0.999846,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "frac_ge_0_999": 0.941243,
+        "frac_le_0_001": 0.0
+      },
+      "stage2_channel": {
+        "min": 0.0,
+        "p10": 2.2e-05,
+        "median": 0.835842,
+        "p90": 0.999961,
+        "max": 1.0,
+        "frac_ge_0_999": 0.286163,
+        "frac_le_0_001": 0.237213
+      },
+      "stage3_spatial": {
+        "min": 0.961884,
+        "p10": 0.99879,
+        "median": 0.999985,
+        "p90": 1.0,
+        "max": 1.0,
+        "frac_ge_0_999": 0.886985,
+        "frac_le_0_001": 0.0
+      },
+      "stage3_channel": {
+        "min": 0.0,
+        "p10": 0.000928,
+        "median": 0.550975,
+        "p90": 0.999246,
+        "max": 1.0,
+        "frac_ge_0_999": 0.114876,
+        "frac_le_0_001": 0.103195
+      }
+    },
+    "numerical_checks": {
+      "max_return_attention_logit_diff": 0.0,
+      "max_avgpool_vs_mean_diff": 0.0,
+      "max_6class_cam_logit_reconstruction_abs_err": 3.5762786865234375e-06,
+      "max_contrast_cam_margin_reconstruction_abs_err": 2.86102294921875e-06,
+      "leftover_forward_hooks": 0
+    },
+    "classifier_linear_bias": {
+      "bias_gambiae": 0.007731,
+      "bias_arabiensis": 0.021638,
+      "bias_diff_g_minus_a": -0.013906
+    },
+    "pilot_group_summaries_unmatched_n32_each": {
+      "A->A": {
+        "n": 32,
+        "mean_logit_margin_g_minus_a": -3.59893798828125,
+        "mean_spatial_cam_contribution": -3.585031509399414,
+        "mean_stage2_spatial_gate": 0.9958714246749878,
+        "std_stage2_spatial_gate": 0.03246366232633591,
+        "mean_stage3_spatial_gate": 0.9993544220924377,
+        "std_stage3_spatial_gate": 0.0025325228925794363
+      },
+      "A->G": {
+        "n": 32,
+        "mean_logit_margin_g_minus_a": 1.5639495849609375,
+        "mean_spatial_cam_contribution": 1.5778559446334839,
+        "mean_stage2_spatial_gate": 0.9958670735359192,
+        "std_stage2_spatial_gate": 0.032488863915205,
+        "mean_stage3_spatial_gate": 0.9993076324462891,
+        "std_stage3_spatial_gate": 0.002713502151891589
+      },
+      "G->G": {
+        "n": 32,
+        "mean_logit_margin_g_minus_a": 3.671454906463623,
+        "mean_spatial_cam_contribution": 3.68536114692688,
+        "mean_stage2_spatial_gate": 0.9957271814346313,
+        "std_stage2_spatial_gate": 0.032602328807115555,
+        "mean_stage3_spatial_gate": 0.9994253516197205,
+        "std_stage3_spatial_gate": 0.0023686073254793882
+      },
+      "G->A": {
+        "n": 32,
+        "mean_logit_margin_g_minus_a": -1.135462760925293,
+        "mean_spatial_cam_contribution": -1.1215564012527466,
+        "mean_stage2_spatial_gate": 0.995807945728302,
+        "std_stage2_spatial_gate": 0.03309702128171921,
+        "mean_stage3_spatial_gate": 0.9992738366127014,
+        "std_stage3_spatial_gate": 0.0028214764315634966
+      }
+    },
+    "elementwise_determinism": {
+      "n_clips_checked": 32,
+      "same_batch_repeat_32_vs_32": {
+        "tolerance_atol": 1e-07,
+        "all_within_tolerance": true,
+        "max_elementwise_abs_diff": {
+          "cam_all_6class": 0.0,
+          "contrast_cam": 0.0,
+          "emb_input_mel": 0.0,
+          "emb_stage1": 0.0,
+          "emb_stage2_post_cbam": 0.0,
+          "emb_stage2_pre_cbam": 0.0,
+          "emb_stage3_post_cbam": 0.0,
+          "emb_stage3_pre_cbam": 0.0,
+          "emb_stage4": 0.0,
+          "logits": 0.0,
+          "stage2_channel": 0.0,
+          "stage2_spatial": 0.0,
+          "stage3_channel": 0.0,
+          "stage3_spatial": 0.0
+        }
+      },
+      "cross_batch_invariance_16_vs_32": {
+        "tolerance_atol": 0.0001,
+        "all_within_tolerance": true,
+        "max_elementwise_abs_diff": {
+          "cam_all_6class": 0.0,
+          "contrast_cam": 2.09808349609375e-05,
+          "emb_input_mel": 0.0,
+          "emb_stage1": 0.0,
+          "emb_stage2_post_cbam": 0.0,
+          "emb_stage2_pre_cbam": 0.0,
+          "emb_stage3_post_cbam": 0.0,
+          "emb_stage3_pre_cbam": 0.0,
+          "emb_stage4": 0.0,
+          "logits": 0.0,
+          "stage2_channel": 0.0,
+          "stage2_spatial": 0.0,
+          "stage3_channel": 0.0,
+          "stage3_spatial": 0.0
+        }
+      }
+    }
+  }
+}

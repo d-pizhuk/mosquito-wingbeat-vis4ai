@@ -1,0 +1,25 @@
+{
+    "team_name": "BTS (Behind The Scenes)",
+    "students": [
+        {
+            "first_name": "Davyd",
+            "last_name": "Pizhuk",
+            "workload": 0.25
+        },
+        {
+            "first_name": "Daria",
+            "last_name": "Kuklina",
+            "workload": 0.25
+        },
+        {
+            "first_name": "Andrei",
+            "last_name": "Vasiliuk",
+            "workload": 0.25
+        },
+        {
+            "first_name": "Paul",
+            "last_name": "Poschenreither",
+            "workload": 0.25
+        }
+    ]
+}

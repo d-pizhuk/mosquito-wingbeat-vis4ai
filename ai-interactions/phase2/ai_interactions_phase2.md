@@ -128,6 +128,25 @@
 
 ---
 
+### Interaction 6 — Building Standalone Interactive Explorers (Figures 1+2 and 3+4+7)
+- **Timestamp:** 2026-12-07, 08:33–09:53 CET
+- **AI Tool:** Antigravity IDE Agent (`Gemini 4 Neon`)
+- **Prompt Record (`[Prompt Summary — full prompt "# Phase II — Interactive Visualizations for Model Understanding" in IDE session]`):**
+  Requested extending the completed Phase II AI-aided analysis with two standalone offline Plotly/JavaScript HTML explorers built by `phase2/ai_aided/build_interactive.py` — (1) a **Learned Representation Explorer** linking Figures 1 and 2 (`P2-RQ1`), and (2) a **Matched Recording and CAM Explorer** linking Figures 3, 4, and 7 (`P2-RQ2` & `P2-RQ3`) — strictly reusing existing caches and summaries without retraining, rerunning experiments, or modifying static figures or numerical results.
+- **Why These Two Visualizations Were Selected:**
+  - Static Figures 1 and 2 show aggregate separation across layers, but do not allow selecting one recording to see where it appears across all five UMAP stages while comparing its high-dimensional 15-NN trajectory against its full outcome-group average.
+  - Static Figures 3, 4, and 7 show only four exemplars and cohort averages; linking all 507 same-session frequency-matched `A->A` / `A->G` pairs lets a viewer inspect individual spectrograms, native `4×6` contrastive CAMs, row activity shares, and measured equal-area masking effects side by side against the 507-pair averages.
+- **Data Reuse & Key Implementation Decisions:**
+  - Reused verified caches via `load_verified_cache()`, `projections_subset1000.csv`, `anopheles_knn_metrics.npz`, `cam_occlusion_results.csv`, `cam_gradcam_exemplars.npz`, and `summaries/*.json`, enforcing strict `sample_id` uniqueness and cross-source alignment before exporting.
+  - Computed `128 × 163` log-Mel spectrograms for the 1,014 matched recordings using only the existing `LogMelFrontend` on `data/waveforms.npy` (no backbone or gradient execution) and encoded 8-bit quantized spectrograms with horizontal-delta + `zlib` compression so `matched_recording_explorer.html` stays self-contained at ~18.95 MB (with `plotly==7.2.0` JS embedded locally, zero CDN/server dependency).
+  - Enforced methodological safeguards: independent per-stage UMAPs with fixed bounds (no cross-stage point animation or UMAP-distance k-NN), one fixed symmetric CAM scale (`±15.42`, 98th percentile of matched `|CAM|`) with unclipped hover values, exact `32×27` (`864`-pixel) mask geometry, no invented locations for the 5-mask random control, and no invented masked 6-class probabilities or confidence scores.
+- **Problems Discovered, Corrected & Verified:**
+  - Relaxed the batched vs. cached exemplar spectrogram cross-check tolerance from `1e-4` dB to `5e-4` dB after observing a `1.07e-4` dB float32 STFT rounding difference on `mel_typical_correct_AA` / `mel_high_conf_error_AG`; verified `max |CAM diff vs. occlusion CSV| = 1.24e-6` and `max |margin diff| = 0.0` across all 1,014 matched recordings.
+  - Live browser testing (1440×900 viewport, 0 console errors, 0 external network requests) caught four visual layout issues — clipped CAM row labels, `#aggOccPlot` bar/error-bar text collision, 2-line pair dropdown wrapping, truncated 24-char sample ID input, and `"50% balanced mix"` curve overlap in `#knnPlot` — all of which were fixed and visually confirmed in reloaded screenshots.
+  - Linked both standalone HTML explorers concisely from `phase2/ai_aided/analysis.ipynb` (two short Markdown cells, all 9 code cells and saved outputs unchanged) and `phase2/ai_aided/README.md`, and pinned `plotly==7.2.0` in `phase2/ai_aided/requirements.txt`. In a follow-up pass, we simplified both HTML templates to a plain white notebook-consistent style with native HTML controls and embedded both visualizations directly in `phase2/ai_aided/analysis.ipynb` via `IFrame` with `/view/` full-window links (verified live in JupyterLab without an active kernel, keeping all nine original analysis code cells and seven static figures unchanged).
+
+---
+
 ## 2. Strengths, Failures, and Lessons from AI Assistance
 
 The assignment asks us to distinguish between **actual AI mistakes**, **unsuccessful scientific hypotheses**, and **technical constraints**:

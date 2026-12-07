@@ -90,6 +90,19 @@ Once `phase2/ai_aided/cache/` is populated, the notebook runs in ~15 seconds fro
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace phase2/ai_aided/analysis.ipynb
 ```
 
+## Interactive visualizations
+
+- [Representation explorer](interactive/representation_explorer.html): compare the same recording across all five model stages (UMAP) and inspect its high-dimensional 15-nearest-neighbor composition (`P2-RQ1`).
+- [Matched recording explorer](interactive/matched_recording_explorer.html): compare all 507 same-session matched recording pairs (`A->A` vs. `A->G`), inspect their spectrograms and exact Stage-4 contrastive CAMs, and explore the measured effects of input masking (`P2-RQ2` & `P2-RQ3`).
+
+Both visualizations are embedded directly in [`analysis.ipynb`](analysis.ipynb) (open the notebook in JupyterLab from the repository root and trust the notebook or run the display cells) and include an **Open in full window ↗** link to open each visualization in a full-size browser tab. Because both files are self-contained HTML pages with Plotly embedded locally, all interactions continue to work without an active Python kernel, and the HTML files can also be opened directly in a browser without a server, internet connection, dataset, or caches. When viewing `analysis.ipynb` on GitHub, the seven static figures and saved outputs remain displayed inline.
+
+To regenerate both visualizations from the existing Phase II caches:
+
+```bash
+.venv/bin/python -m phase2.ai_aided.build_interactive
+```
+
 ## Directory Layout
 
 | Path | Tracked in Git | Purpose |

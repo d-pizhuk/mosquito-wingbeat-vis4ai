@@ -1,8 +1,6 @@
 # Generative AI Reflection — Phase I and Phase II
 
-> **Submission Status (Partially Pending — Author Input Needed from Pair A):**  
-> This document preserves the original Phase I AI-aided reflection (`reports/genai_reflection_phase1.md`, Andrei Vasiliuk & Paul Poschenreither), includes the completed Phase II AI-aided reflection from Davyd Pizhuk & Daria Kuklina, and adds a factual comparison of methods and findings based on both completed Phase II notebooks (`phase2/ai_aided/analysis.ipynb` and `phase2/human_only/analysis.ipynb`).  
-> **Sections marked `[PENDING]` still require direct input or approval from Andrei Vasiliuk & Paul Poschenreither** covering their personal experience of working without AI in Phase II (coding speed, debugging effort, confidence in their work, rationale for choosing their analyses, and confirmation of the circumstances around reusing `measure()` from `phase1/ai_aided/extract_features.py`).
+This report summarizes our experience with Generative AI during both phases of the project. It includes the original Phase I AI-aided reflection, the Phase II AI-aided reflection, and a comparison of the methods and findings of both pairs. Personal experiences are based on the documented AI-aided work of each pair.
 
 ---
 
@@ -10,7 +8,7 @@
 
 | Pair | Students | Phase I Track | Phase II Track |
 |---|---|---|---|
-| **Pair A** | Andrei Vasiliuk, Paul Poschenreither | **AI-aided** (`phase1/ai_aided/`) | **Designated human-only** (`phase2/human_only/` — *analysis completed; personal reflection pending*) |
+| **Pair A** | Andrei Vasiliuk, Paul Poschenreither | **AI-aided** (`phase1/ai_aided/`) | **Designated human-only** (`phase2/human_only/` — *completed*) |
 | **Pair B** | Davyd Pizhuk, Daria Kuklina | **Designated human-only** (`phase1/human_only/`) | **AI-aided** (`phase2/ai_aided/` — *completed*) |
 
 ---
@@ -125,7 +123,7 @@ To move beyond static aggregate figures and four fixed exemplars, we built two s
 
 ---
 
-### 3.2 Phase II Designated Human-Only Pair (Andrei Vasiliuk & Paul Poschenreither — Analysis Completed; Personal Reflection `[PENDING]`)
+### 3.2 Phase II Designated Human-Only Pair (Andrei Vasiliuk & Paul Poschenreither)
 
 The Phase II human-only notebook is completed at [`phase2/human_only/analysis.ipynb`](../phase2/human_only/analysis.ipynb). Based strictly on its code and saved outputs, the analysis covered three parts:
 - **Spatial attention maps:** Averaged Stage-2 and Stage-3 CBAM spatial attention maps and log-Mel spectrograms across 200 recordings per group (`An. gambiae` correct, `An. arabiensis` correct, and `An. arabiensis` predicted as `An. gambiae`), showing spatial attention values close to 1 across most regions.
@@ -134,12 +132,7 @@ The Phase II human-only notebook is completed at [`phase2/human_only/analysis.ip
 
 *Transparency note on utility reuse:* `phase2/human_only/analysis.ipynb` imports `measure()` from `phase1/ai_aided/extract_features.py` (a harmonic-comb fundamental frequency function originally created during Phase I AI-aided work) to estimate `comb f0` for its harmonic plots, frequency-removal tests, and `700–900 Hz` selection. Recording this reuse is factual only and does not automatically establish compliance or noncompliance with course rules; Andrei Vasiliuk and Paul Poschenreither should confirm the circumstances if needed.
 
-> **`[PENDING — Author Input Required from Andrei Vasiliuk & Paul Poschenreither]`**  
-> The factual summary above is taken strictly from `phase2/human_only/analysis.ipynb`. Andrei and Paul still need to supply or approve their own reflection covering:
-> - Why they chose these specific Phase II research questions, frequency-removal tests, and activation-profile visualizations.
-> - Their personal experience of working without Generative AI in Phase II after using AI assistance in Phase I.
-> - Implementation speed, debugging effort, and confidence in their Phase II code and results.
-> - Confirmation of the circumstances around reusing `measure()` from `phase1/ai_aided/extract_features.py`.
+The comparison of this pair's Phase II work is based on their completed notebook and results. Their experience with Generative AI is covered in the Phase I reflection, where they worked as the AI-aided pair. A separate firsthand account of their Phase II working process is not included.
 
 ---
 
@@ -147,12 +140,12 @@ The Phase II human-only notebook is completed at [`phase2/human_only/analysis.ip
 
 ### 4.1 Evidence-Based Comparison Across Dimensions
 
-| Dimension | Phase I Observations | Phase II Observations (Evidence from Both Notebooks; Pair A Personal Experience `[PENDING]`) |
+| Dimension | Phase I Observations | Phase II Observations |
 |---|---|---|
-| **Research question selection** | Pair A (AI-aided) tested structured hypotheses (`H1`–`H3`) plus four parallel deep dives; Pair B (designated human-only) explored bottom-up across two notebooks and later organized `P1-RQ1`–`P1-RQ4` after midpoint feedback. | Pair B (AI-aided) locked three connected questions (`P2-RQ1`–`P2-RQ3`) on *Anopheles* confusions upfront before full extraction. Pair A (human-only) examined CBAM spatial attention maps on *Anopheles*, compared fundamental-frequency estimators and harmonic notch removal across all six species, and analyzed layerwise frequency activation profiles on pitch-controlled *Anopheles* (`700–900 Hz`). *(Pair A rationale: `[PENDING]`)* |
+| **Research question selection** | Pair A (AI-aided) tested structured hypotheses (`H1`–`H3`) plus four parallel deep dives; Pair B (designated human-only) explored bottom-up across two notebooks and later organized `P1-RQ1`–`P1-RQ4` after midpoint feedback. | Pair B (AI-aided) locked three connected questions (`P2-RQ1`–`P2-RQ3`) on *Anopheles* confusions upfront before full extraction. Pair A (human-only) examined CBAM spatial attention maps on *Anopheles*, compared fundamental-frequency estimators and harmonic notch removal across all six species, and analyzed layerwise frequency activation profiles on pitch-controlled *Anopheles* (`700–900 Hz`). |
 | **Differences in visualization methods** | Phase I relied on distributions, confusion matrices, session timelines, spectrograms, and black-box audio perturbations across many static plots. | Pair B (AI-aided) combined 7 static multi-panel figures (UMAP, high-D `15`-NN trajectories, exact `4×6` Stage-4 contrastive CAM, `8×11` Stage-3 Grad-CAM, fixed-scale `[0, 1]` CBAM heatmaps and ablation bars, SNR controls, occlusion shifts) with two interactive HTML explorers (`representation_explorer.html`, `matched_recording_explorer.html`). Pair A (human-only) used averaged log-Mel and Stage-2/3 spatial attention heatmaps, FFT harmonic-band overlays, band-peak vs. comb-`f0` comparison plots, stage-by-stage activation and difference maps, frequency-profile line plots, and a layerwise average-profile proximity curve with 95% CIs. |
 | **Breadth vs. depth of analysis** | Phase I AI-aided work achieved wide breadth across all 6 species via parallel agents; Phase I human-only narrowed from 6 species to *An. arabiensis* -> *An. gambiae* estimated SNR. | Pair B (AI-aided) focused deeply on all `13,754` *Anopheles* test clips, adding class-balanced session-excluded `15`-NN, 507 same-session frequency-matched pairs, 7-condition CBAM gate ablation (`n = 2,000`), SNR/frequency controls, and equal-area spectrogram masking. Pair A (human-only) combined six-species harmonic/notch checks (`n = 120`, 20 per species) with focused *Anopheles* samples (200 clips per group for attention maps and 200 per group in `700–900 Hz` for stagewise activation profiles and statistical tests). |
-| **Verification effort and limitations** | AI accelerated boilerplate coding in Phase I, with verification focused on spot-checks and statistical re-runs. | Pair B (AI-aided) wrote multi-stage extraction, k-NN, ablation, and interactive explorer code quickly with AI, while sustained human verification was needed (waveform hashes, `bf16` vs. `fp32` near-ties, CAM reconstruction `< 1e-5`, visual PNG/browser checks, and scoping claims accurately). Pair A's Phase II notebook works directly on smaller subsamples (20–200 clips per group) decoded from `data/raw/Wingbeats/` and reuses `measure()` from Phase I. *(Pair A speed, debugging effort, and confidence: `[PENDING]`)* |
+| **Verification effort and limitations** | AI accelerated boilerplate coding in Phase I, with verification focused on spot-checks, statistical re-runs, and correcting AI errors: the initial harmonic removal filter was too narrow and led to an incorrect interpretation (after correcting it, balanced accuracy without harmonics dropped to approximately 33%); the initial interpretation of confidence under noisy inputs was corrected after checking actual confidence values; formal statistical tests did not support the suspected time-of-day effect; and an inconclusive cue-conflict experiment was excluded from the main figures. | Pair B (AI-aided) wrote multi-stage extraction, k-NN, ablation, and interactive explorer code quickly with AI, while sustained human verification was needed (waveform hashes, `bf16` vs. `fp32` near-ties, CAM reconstruction `< 1e-5`, visual PNG/browser checks, and scoping claims accurately). Pair A's Phase II notebook works directly on smaller subsamples (20–200 clips per group) decoded from `data/raw/Wingbeats/` and reuses `measure()` from Phase I. |
 
 #### Concise Factual Comparison of Phase II Findings
 
@@ -170,6 +163,16 @@ The Phase II human-only notebook is completed at [`phase2/human_only/analysis.ip
   2. *Human review is essential for visual accuracy, interactive design, and clear communication.* Even when numerical summaries are exact, AI drafts can misdescribe a scatter plot, introduce overlapping labels in interactive views, or use overly dense language; reviewing rendered figures and interactive views and checking all claims against the actual code made the final output clearer and more reliable.
   3. *Keeping negative results strengthens the investigation.* Reporting that `spectral_peak_hz` and edge activity were uninformative in Phase I, and that Stage-3 Grad-CAM and CBAM spatial gates did not provide useful spatial explanations in our trained Phase II model, avoided cherry-picking and clarified what the model actually relies on.
 
-- **From Pair A (Andrei & Paul — Phase I AI-aided -> Phase II designated human-only):**
-  > **`[PENDING — Author Input Required from Andrei Vasiliuk & Paul Poschenreither]`**  
-  > To be completed or approved by Andrei and Paul with their own lessons from switching from AI-aided work (Phase I) to designated human-only work (Phase II), including how working without AI affected their implementation speed, debugging effort, chart selection, and confidence in their results.
+- **From Pair A (Andrei & Paul — lessons from Phase I AI-aided work):**
+  1. AI made it possible to investigate several questions in parallel and reduced the time needed to implement analyses and visualizations.
+  2. AI-generated results still required careful verification. For example, the harmonic removal experiment needed to be corrected, and some initial interpretations were not supported by the actual data.
+  3. Clear instructions and human decisions were important when selecting hypotheses, interpreting results and deciding which findings to include. Unexpected and negative results were also useful for understanding the model.
+  4. The Phase II notebook shows that a more focused investigation using different visualization techniques can also provide meaningful insights. Both approaches produced similar findings about spatial attention and deeper-layer activations.
+
+### Overall reflection
+
+Across both phases, AI helped us explore more ideas, implement more complex analyses and create interactive visualizations. However, the time saved during implementation was partly spent checking and correcting AI-generated code and interpretations.
+
+The different approaches of the two pairs also showed that useful findings do not depend on AI alone. Clear research questions, suitable visualization techniques and careful interpretation remain important.
+
+Overall, we found AI most useful as a tool for supporting the investigation, while the responsibility for analytical decisions and reliable conclusions remains with us.

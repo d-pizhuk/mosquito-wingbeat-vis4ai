@@ -1,5 +1,13 @@
 # Generative AI Reflection — Phase I and Phase II
 
+**Phase I — AI-aided pair**
+- Andrei Vasiliuk — k12231339
+- Paul Poschenreither — k12219428
+
+**Phase II — AI-aided pair**
+- Davyd Pizhuk — k12148477
+- Daria Kuklina — k12226809
+
 This report summarizes our experience with Generative AI during both phases of the project. It includes the original Phase I AI-aided reflection, the Phase II AI-aided reflection, and a comparison of the methods and findings of both pairs. Personal experiences are based on the documented AI-aided work of each pair.
 
 ---
@@ -17,7 +25,7 @@ This report summarizes our experience with Generative AI during both phases of t
 
 ### 2.1 Phase I AI-Aided Pair (Andrei Vasiliuk & Paul Poschenreither)
 
-*(Preserved verbatim from `reports/genai_reflection_phase1.md` submitted at the midpoint.)*
+*(Preserved verbatim from `ai_reflection_midpoint.md` submitted at the midpoint.)*
 
 #### What we used AI for
 
@@ -125,7 +133,7 @@ To move beyond static aggregate figures and four fixed exemplars, we built two s
 
 ### 3.2 Phase II Designated Human-Only Pair (Andrei Vasiliuk & Paul Poschenreither)
 
-The Phase II human-only notebook is completed at [`phase2/human_only/analysis.ipynb`](../phase2/human_only/analysis.ipynb). Based strictly on its code and saved outputs, the analysis covered three parts:
+The Phase II human-only notebook is completed at [`phase2/human_only/analysis.ipynb`](phase2/human_only/analysis.ipynb). Based strictly on its code and saved outputs, the analysis covered three parts:
 - **Spatial attention maps:** Averaged Stage-2 and Stage-3 CBAM spatial attention maps and log-Mel spectrograms across 200 recordings per group (`An. gambiae` correct, `An. arabiensis` correct, and `An. arabiensis` predicted as `An. gambiae`), showing spatial attention values close to 1 across most regions.
 - **Fundamental frequencies, harmonics, and notch removal:** Compared `results/f0_band_peak.csv` with comb-based `f0_hz` across all six species (20 clips per species; 32 of 120 disagreed by more than 20 Hz), visualized harmonic bands, and tested audio-domain notch removal (`original`, `no fundamental`, `no harmonics`, and half-harmonic `control` on 120 clips).
 - **Layerwise activation profiles (`700–900 Hz`):** Hooked Stages 1–4 across 200 recordings per group (`A->A`, `A->G`, `G->G`) with comb `f0` in `700–900 Hz`, plotted stage-by-stage mean activation maps, `A->G - A->A` differences, and time-averaged frequency profiles, ran Bonferroni-adjusted Welch t-tests across the 60 stage-frequency points, and measured the share of clips whose frequency activation profile was closer to the *An. gambiae* average than to the *An. arabiensis* average (`A->G` increased from 36% at Stage 1 to 61% at Stage 4, versus 33% for `A->A` and 82% for `G->G` at Stage 4).

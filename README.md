@@ -184,7 +184,7 @@ Canonical notebook: [analysis.ipynb](phase2/human_only/analysis.ipynb)
 - **Final presentation:** [Slides](presentation/presentation.pptx) | [Final video link](presentation/video_link.md)
 - **Midpoint presentation:** [Progress video link](presentation/video_link_midpoint.md)
 - **AI interaction records:** [Overview](ai-interactions/README.md) | [Phase I interactions](ai-interactions/phase1/ai_interactions_phase1.md) | [Phase II interactions](ai-interactions/phase2/ai_interactions_phase2.md)
-- **GenAI reflection:** [Two-phase reflection (pending Pair A Phase II input)](reports/genai_reflection.md) | [Original Phase I reflection](reports/genai_reflection_phase1.md)
+- **GenAI reflection:** [Two-phase reflection](reports/genai_reflection.md) | [Original Phase I reflection](reports/genai_reflection_phase1.md)
 - **Team & workload metadata:** [team-info.json](team-info.json) | [workload.json](workload.json)
 
 ## References

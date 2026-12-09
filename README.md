@@ -118,7 +118,7 @@ The settings are in `configs/data.json` and `configs/full.json`.
 | `phase2/ai_aided/` | Phase II internal model analysis with GenAI (Davyd Pizhuk & Daria Kuklina) |
 | `phase2/human_only/` | Phase II internal model analysis — designated human-only pair (Andrei Vasiliuk & Paul Poschenreither) |
 | `ai-interactions/` | Documented GenAI interaction records for Phase I and Phase II |
-| `reports/` | GenAI reflection reports for Phase I and the complete two-phase project |
+| `ai_reflection_midpoint.md`, `ai_reflection_final.md` | GenAI reflection reports for Phase I and the complete two-phase project |
 | `presentation/` | Final presentation slides and video links for both phases |
 | `team-info.json`, `workload.json` | Team information and workload distribution |
 
@@ -184,7 +184,7 @@ Canonical notebook: [analysis.ipynb](phase2/human_only/analysis.ipynb)
 - **Final presentation:** [Slides](presentation/presentation.pptx) | [Final video link](presentation/video_link.md)
 - **Midpoint presentation:** [Progress video link](presentation/video_link_midpoint.md)
 - **AI interaction records:** [Overview](ai-interactions/README.md) | [Phase I interactions](ai-interactions/phase1/ai_interactions_phase1.md) | [Phase II interactions](ai-interactions/phase2/ai_interactions_phase2.md)
-- **GenAI reflection:** [Two-phase reflection](reports/genai_reflection.md) | [Original Phase I reflection](reports/genai_reflection_phase1.md)
+- **GenAI reflection:** [Two-phase reflection](ai_reflection_final.md) | [Original Phase I reflection](ai_reflection_midpoint.md)
 - **Team & workload metadata:** [team-info.json](team-info.json) | [workload.json](workload.json)
 
 ## References

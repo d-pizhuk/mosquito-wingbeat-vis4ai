@@ -1,5 +1,9 @@
 # GenAI Reflection – Phase I (AI-aided pair)
 
+**Phase I — AI-aided pair**
+- Andrei Vasiliuk — k12231339
+- Paul Poschenreither — k12219428
+
 ## What we used AI for
 
 We used Claude (Anthropic) as an implementation tool throughout the Phase I black-box analysis. Our role was to design the investigation, define the hypotheses, interpret results, and decide what to report. The AI handled code generation and figure production so we could move faster and explore more directions in parallel.

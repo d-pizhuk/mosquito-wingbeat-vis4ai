@@ -147,6 +147,21 @@
 
 ---
 
+### Interaction 7 — Final presentation and repository review
+- **Date:** 9 December 2026
+- **AI Tool:** ChatGPT and the Antigravity IDE Agent used for final repository preparation
+- **Tasks (`[Prompt Summary]`):**
+  - Prepared and refined the final presentation structure and slide content, and simplified the presentation transcripts with ChatGPT.
+  - Discussed making the two interactive visualizations accessible through GitHub Pages.
+  - Reviewed the final repository snapshot against the assignment requirements and updated outdated documentation and reproduction instructions (`README.md`, `reports/genai_reflection.md`, `ai-interactions/README.md`, `phase2/ai_aided/README.md`, `data/README.md`, and `.gitignore`), along with replacing two Windows-specific ZIP paths in `phase1/ai_aided/recompute_f0.py` and `phase1/ai_aided/analysis_paul.ipynb`.
+  - Performed lightweight static checks: AST parsing of Python source files, validation of notebook JSON and code-cell Python syntax, JSON file validation, local relative Markdown link checks, verification that final and midpoint video URLs are distinct, inspection of hyperlink XML in `presentation/presentation.pptx`, and HTTP checks of the two planned GitHub Pages visualization URLs.
+- **Verification & Scope Notes:**
+  - All existing analysis results, figures, JSON summaries, checkpoints, interactive HTML visualizations, saved notebook outputs, presentation slides, video links, and human-only notebooks (`phase1/human_only/` and `phase2/human_only/`) were preserved unchanged. No retraining, notebook execution, or experiment reruns were performed.
+  - Both planned GitHub Pages URLs returned HTTP `404` when checked, so repository HTML paths and local offline browser instructions were documented rather than claiming that GitHub Pages deployment works. Both video link files were checked to confirm they contain distinct URLs, without testing external video playback.
+  - The shared presentation explanations and final repository documentation received AI assistance, which is separate from the independent Phase II human-only analysis (`phase2/human_only/analysis.ipynb`).
+
+---
+
 ## 2. Strengths, Failures, and Lessons from AI Assistance
 
 The assignment asks us to distinguish between **actual AI mistakes**, **unsuccessful scientific hypotheses**, and **technical constraints**:

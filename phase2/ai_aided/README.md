@@ -2,7 +2,7 @@
 
 This directory contains the **Phase II AI-aided pair's** (Davyd Pizhuk & Daria Kuklina) internal model investigation of our frozen ResNet-50 + CBAM mosquito wingbeat classifier (`results/runs/r50-cbam-full-001/best.pt`, epoch 9).
 
-Per course rules, roles switched after Phase I: the former Phase I designated human-only pair conducted this Phase II AI-aided investigation, while `phase2/human_only/` is reserved strictly for the other pair's (Andrei Vasiliuk & Paul Poschenreither) independent human-only Phase II work.
+Per course rules, roles switched after Phase I: the former Phase I designated human-only pair conducted this Phase II AI-aided investigation, while the other pair's (Andrei Vasiliuk & Paul Poschenreither) independent human-only Phase II analysis is available in [`phase2/human_only/`](../human_only/analysis.ipynb).
 
 ## Inspecting Results Without Downloading the Dataset
 
@@ -77,6 +77,9 @@ Run from the **repository root** (`mosquito-wingbeat-vis4ai/`):
 
 # 5. P2-RQ3: Phase I estimated-SNR internal link (within-session & frequency-controlled) & equal-area log-Mel CAM occlusion
 .venv/bin/python -m phase2.ai_aided.analyze_snr_and_occlusion
+
+# 6. Build the two standalone interactive HTML explorers from existing Phase II caches
+.venv/bin/python -m phase2.ai_aided.build_interactive
 ```
 
 ### 5. Open or Re-Execute the Narrative Notebook
@@ -112,6 +115,9 @@ To regenerate both visualizations from the existing Phase II caches:
 | `analyze_representations.py` | Yes | High-dimensional blockwise cosine k-NN across 9 stages (`P2-RQ1`), full-spectrogram sensitivity check, and PCA/UMAP |
 | `analyze_cam_cbam.py` | Yes | Stage-4 contrastive CAM, signed Stage-3 Grad-CAM, CBAM spatial/channel analysis, and 7-condition CBAM ablation (`P2-RQ2`) |
 | `analyze_snr_and_occlusion.py` | Yes | Phase I estimated-SNR internal analysis and equal-area normalized-log-Mel CAM occlusion check (`P2-RQ3`) |
+| `build_interactive.py` | Yes | Builds the two interactive HTML explorers from existing Phase II caches |
+| `interactive/representation_explorer.html` | Yes | Standalone representation explorer |
+| `interactive/matched_recording_explorer.html` | Yes | Standalone matched recording, CAM and masking explorer |
 | `analysis.ipynb` | Yes | Executed narrative notebook answering `P2-RQ1`–`P2-RQ3` with figures and limitations |
 | `findings.md` | Yes | Concise verified summary of Phase II findings, caveats, and negative/unexpected results |
 | [`../../ai-interactions/phase2/ai_interactions_phase2.md`](../../ai-interactions/phase2/ai_interactions_phase2.md) | Yes | Complete chronological record of Phase II AI interactions, decisions, bugs caught, and corrections |

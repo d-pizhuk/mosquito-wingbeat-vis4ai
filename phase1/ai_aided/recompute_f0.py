@@ -20,7 +20,7 @@ from scipy.signal import resample_poly
 ROOT = Path(__file__).resolve().parents[2]
 PREDS_CSV = ROOT / "results" / "predictions.csv"
 OUT_CSV = ROOT / "results" / "f0_band_peak.csv"
-ZIP_PATH = Path(r"D:\AI and Vis\archive.zip")
+ZIP_PATH = ROOT / "data" / "downloads" / "wingbeats.zip"
 
 SR = 8000
 N = round(SR * 0.65)  # 5200

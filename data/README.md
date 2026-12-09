@@ -2,7 +2,35 @@
 
 We use the public [WINGBEATS dataset](https://www.kaggle.com/datasets/potamitis/wingbeats) (`potamitis/wingbeats` on Kaggle).
 
-Because the prepared waveform array is ~11.63 GB, `data/manifest.csv` and `data/waveforms.npy` are excluded from Git via `.gitignore`. All committed notebooks, figures, findings, and JSON summaries in `results/`, `phase1/`, and `phase2/ai_aided/` can be inspected without downloading these files. You only need them locally if you want to rerun waveform-level Phase I cells or regenerate the Phase II caches.
+Because the prepared waveform array is ~11.63 GB, `data/manifest.csv` and `data/waveforms.npy` are excluded from Git via `.gitignore`. All committed notebooks, figures, findings, and JSON summaries in `results/`, `phase1/`, and `phase2/` can be inspected without downloading these files. You only need local audio files if you want to rerun waveform-level cells, regenerate caches, or re-execute the audio-reading notebooks.
+
+## Local Data Requirements by Analysis
+
+| Analysis | Required local data |
+|---|---|
+| Phase I AI-aided, `analysis.ipynb` | Generated feature/probe caches and `data/prepared/phase1_test_waveforms.npy` |
+| Phase I AI-aided, `analysis_paul.ipynb` | Original ZIP for the audio and spectrogram cells |
+| Phase I human-only | `data/manifest.csv` and `data/waveforms.npy` for waveform-level analysis |
+| Phase II AI-aided | `data/manifest.csv`, `data/waveforms.npy` and generated Phase II caches |
+| Phase II human-only | Original extracted WAV files under `data/raw/Wingbeats/` |
+
+Recommended local directory layout (all local dataset files and folders under `data/`, except `data/README.md`, are ignored by Git):
+
+```text
+data/
+  README.md
+  downloads/
+    wingbeats.zip
+  raw/
+    Wingbeats/
+      ...
+  prepared/
+    wingbeats-v1/
+      ...
+    phase1_test_waveforms.npy
+  manifest.csv
+  waveforms.npy
+```
 
 ## Required Local Paths
 
@@ -17,8 +45,14 @@ When placed in `data/`, the prepared files used by checkpoint `r50-cbam-full-001
 
 ### Option 1 — Local CPU preparation from the Kaggle archive
 
-1. Download and extract the original [WINGBEATS dataset](https://www.kaggle.com/datasets/potamitis/wingbeats) so that `data/raw/Wingbeats/` exists.
-2. Run `common.prepare.prepare_dataset` from the repository root and verify the generated hashes against `dataset_metadata.json`:
+1. Download and extract the original [WINGBEATS dataset](https://www.kaggle.com/datasets/potamitis/wingbeats) so that `data/raw/Wingbeats/` exists (keep the downloaded archive at `data/downloads/wingbeats.zip` if you also want to rerun `phase1/ai_aided/analysis_paul.ipynb` or `phase1/ai_aided/recompute_f0.py`).
+2. Install the Python analysis dependencies, including `scikit-learn`:
+
+```bash
+python -m pip install -r requirements.txt -r phase1/ai_aided/requirements.txt
+```
+
+3. Run `common.prepare.prepare_dataset` from the repository root and verify the generated hashes against `dataset_metadata.json`:
 
 ```bash
 .venv/bin/python -c '

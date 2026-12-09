@@ -1,0 +1,302 @@
+{
+  "cache_signature": {
+    "schema_version": 1,
+    "checkpoint_sha256": "602984fbe3cffb177334e32312977dc69c4b07218d29900a23d9874b746dc7df",
+    "manifest_sha256": "ca4d8ae34c25358dfce7f1fc1767419447c7b7c0ccfd5bf82786aa0383399fec",
+    "predictions_sha256": "648eb6c20aaa9d103acd18f531927bfc7b1491345345c6f7e6f4a3760d891095",
+    "f0_band_peak_sha256": "8f508cea4ddbbc4406b651b1aacbebdfed6b55a25ac0ac2b1d17572fa6e81d19",
+    "dataset_fingerprint": "e4a8d99bb8297a7a41e134d0a8be16c786dad677999c62ab8bc6663ac6a6d491",
+    "freq_tolerance_hz": 35.0,
+    "snr_tolerance_db": 2.0,
+    "seed": 42,
+    "device": "cpu",
+    "batch_size": 64,
+    "extraction_config_hash": "8a7506781ad14e545a15aa381c4616d1fc07944b4de8927254c2f14f443d173f"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.1",
+      "soundfile": "0.14.0",
+      "librosa": "0.11.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "scikit-learn": "1.9.1",
+      "umap-learn": "0.6.0",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2"
+    }
+  },
+  "anopheles_waveform_cryptographic_verification": {
+    "rows_checked": 13754,
+    "per_row_sha256_mismatches": 0,
+    "max_canonical_rms_abs_diff": 9.974659986866641e-17
+  },
+  "amplitude_scale_and_session_snr_verification": {
+    "anopheles_test_sessions": 689,
+    "manifest_retained_rows_in_those_sessions": 68768,
+    "original_sample_rate_counts": {
+      "8000": 68768
+    },
+    "original_duration_seconds_counts": {
+      "0.625": 68768
+    },
+    "crop_pad_flag_counts": {
+      "cropped=False,padded=True": 68768
+    },
+    "amplitude_scale_preserved_in_waveforms_npy": true,
+    "unpadded_5000_rms_vs_manifest_raw_rms_pearson_r": 0.99998661,
+    "unpadded_5000_rms_vs_raw_rms_median_rel_diff": 0.00012859017695839985,
+    "unpadded_5000_rms_vs_raw_rms_p99_rel_diff": 0.013466484200608515,
+    "note": "common.audio.decode_audio applies zero-padding (100 samples each side for 0.625 s clips) and DC mean subtraction without per-clip peak normalization, so waveforms.npy preserves relative amplitude across recordings within a session. Peak-relative dB scaling happens later inside LogMelFrontend.spectrogram."
+  },
+  "frequency_descriptor_comparison": {
+    "An. arabiensis": {
+      "n": 3860,
+      "raw_spectral_peak_below_50hz_frac": 0.9541,
+      "band_peak_hz_median": 758.46,
+      "comb_f0_hz_median": 703.61,
+      "band_peak_near_1x_comb_f0_frac_0_85_to_1_15": 0.8536,
+      "band_peak_near_2x_comb_f0_frac_1_80_to_2_20": 0.1404,
+      "hnr_db_median": 4.17,
+      "session_snr_db_median": 23.9
+    },
+    "An. gambiae": {
+      "n": 9894,
+      "raw_spectral_peak_below_50hz_frac": 0.9635,
+      "band_peak_hz_median": 801.54,
+      "comb_f0_hz_median": 772.95,
+      "band_peak_near_1x_comb_f0_frac_0_85_to_1_15": 0.8698,
+      "band_peak_near_2x_comb_f0_frac_1_80_to_2_20": 0.1214,
+      "hnr_db_median": 4.13,
+      "session_snr_db_median": 22.27
+    }
+  },
+  "extraction_numerical_checks": {
+    "n_extracted": 13754,
+    "batch_size": 64,
+    "seconds": 724.33,
+    "clips_per_second": 18.99,
+    "max_avgpool_vs_mean_diff": 0.0,
+    "max_channel_gated_pool_algebraic_diff": 9.5367431640625e-07,
+    "max_6class_cam_logit_reconstruction_abs_err": 7.152557373046875e-06,
+    "max_contrast_cam_margin_reconstruction_abs_err": 5.9604644775390625e-06,
+    "classifier_bias_gambiae": 0.00773148238658905,
+    "classifier_bias_arabiensis": 0.021637799218297005,
+    "classifier_bias_diff_g_minus_a": -0.013906316831707954,
+    "leftover_forward_hooks": 0
+  },
+  "prediction_reproduction_all_13754_anopheles": {
+    "n_anopheles_total": 13754,
+    "overall_agreement_count": 13562,
+    "overall_agreement_fraction": 0.9860404246037516,
+    "overall_changed_count": 192,
+    "per_true_species": {
+      "An. arabiensis": {
+        "n": 3860,
+        "agreement_count": 3778,
+        "agreement_fraction": 0.9787564766839378,
+        "changed_count": 82,
+        "orig_accuracy": 0.7854922279792746,
+        "local_fp32_accuracy": 0.7676165803108809
+      },
+      "An. gambiae": {
+        "n": 9894,
+        "agreement_count": 9784,
+        "agreement_fraction": 0.9888821507984638,
+        "changed_count": 110,
+        "orig_accuracy": 0.9251061249241965,
+        "local_fp32_accuracy": 0.9360218314129776
+      }
+    },
+    "original_confusion_2x6": {
+      "An. arabiensis": {
+        "Ae. aegypti": 75,
+        "Ae. albopictus": 32,
+        "An. gambiae": 643,
+        "An. arabiensis": 3032,
+        "C. pipiens": 46,
+        "C. quinquefasciatus": 32
+      },
+      "An. gambiae": {
+        "Ae. aegypti": 64,
+        "Ae. albopictus": 27,
+        "An. gambiae": 9153,
+        "An. arabiensis": 619,
+        "C. pipiens": 16,
+        "C. quinquefasciatus": 15
+      }
+    },
+    "local_fp32_confusion_2x6": {
+      "An. arabiensis": {
+        "Ae. aegypti": 73,
+        "Ae. albopictus": 32,
+        "An. gambiae": 713,
+        "An. arabiensis": 2963,
+        "C. pipiens": 44,
+        "C. quinquefasciatus": 35
+      },
+      "An. gambiae": {
+        "Ae. aegypti": 58,
+        "Ae. albopictus": 24,
+        "An. gambiae": 9261,
+        "An. arabiensis": 521,
+        "C. pipiens": 14,
+        "C. quinquefasciatus": 16
+      }
+    },
+    "outcome_group_counts": {
+      "original_csv": {
+        "A->A": 3032,
+        "A->G": 643,
+        "A->other": 185,
+        "G->G": 9153,
+        "G->A": 619,
+        "G->other": 122
+      },
+      "local_fp32": {
+        "A->A": 2963,
+        "A->G": 713,
+        "A->other": 184,
+        "G->G": 9261,
+        "G->A": 521,
+        "G->other": 112
+      },
+      "prediction_consistent_subset": {
+        "A->A": 2957,
+        "A->G": 642,
+        "A->other": 179,
+        "G->G": 9153,
+        "G->A": 521,
+        "G->other": 110
+      }
+    },
+    "changed_prediction_transitions": [
+      {
+        "true_species": "An. gambiae",
+        "orig_predicted_species": "An. arabiensis",
+        "local_predicted_species": "An. gambiae",
+        "count": 98
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "An. arabiensis",
+        "local_predicted_species": "An. gambiae",
+        "count": 71
+      },
+      {
+        "true_species": "An. gambiae",
+        "orig_predicted_species": "Ae. aegypti",
+        "local_predicted_species": "An. gambiae",
+        "count": 6
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "Ae. aegypti",
+        "local_predicted_species": "An. arabiensis",
+        "count": 3
+      },
+      {
+        "true_species": "An. gambiae",
+        "orig_predicted_species": "Ae. albopictus",
+        "local_predicted_species": "An. gambiae",
+        "count": 3
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "An. arabiensis",
+        "local_predicted_species": "C. quinquefasciatus",
+        "count": 2
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "C. pipiens",
+        "local_predicted_species": "An. arabiensis",
+        "count": 2
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "Ae. albopictus",
+        "local_predicted_species": "An. arabiensis",
+        "count": 1
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "An. arabiensis",
+        "local_predicted_species": "Ae. aegypti",
+        "count": 1
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "An. arabiensis",
+        "local_predicted_species": "Ae. albopictus",
+        "count": 1
+      },
+      {
+        "true_species": "An. arabiensis",
+        "orig_predicted_species": "An. gambiae",
+        "local_predicted_species": "C. quinquefasciatus",
+        "count": 1
+      },
+      {
+        "true_species": "An. gambiae",
+        "orig_predicted_species": "Ae. aegypti",
+        "local_predicted_species": "C. quinquefasciatus",
+        "count": 1
+      },
+      {
+        "true_species": "An. gambiae",
+        "orig_predicted_species": "C. pipiens",
+        "local_predicted_species": "Ae. aegypti",
+        "count": 1
+      },
+      {
+        "true_species": "An. gambiae",
+        "orig_predicted_species": "C. pipiens",
+        "local_predicted_species": "An. gambiae",
+        "count": 1
+      }
+    ],
+    "probability_and_confidence_differences": {
+      "max_abs_prob_diff": 0.1889624297618866,
+      "p99_abs_prob_diff": 0.06998956292867664,
+      "p95_abs_prob_diff": 0.03597795367240893,
+      "median_abs_prob_diff": 0.0003347967285662729,
+      "mean_abs_prob_diff": 0.005217950883569924,
+      "max_abs_confidence_diff": 0.1889624297618866,
+      "median_abs_confidence_diff": 0.0043475329875946045,
+      "changed_clips_median_orig_top1_minus_top2": 0.05551628768444064,
+      "changed_clips_max_orig_top1_minus_top2": 0.3137633204460144,
+      "unchanged_clips_median_orig_top1_minus_top2": 0.9016878427937627,
+      "changed_clips_median_local_top1_minus_top2": 0.06239648163318634
+    },
+    "outside_anopheles_predictions": {
+      "A->other": {
+        "local_count": 184,
+        "orig_count": 185,
+        "predicted_species_counts_local": {
+          "Ae. aegypti": 73,
+          "C. pipiens": 44,
+          "C. quinquefasciatus": 35,
+          "Ae. albopictus": 32
+        },
+        "median_local_confidence": 0.7323056757450104
+      },
+      "G->other": {
+        "local_count": 112,
+        "orig_count": 122,
+        "predicted_species_counts_local": {
+          "Ae. aegypti": 58,
+          "Ae. albopictus": 24,
+          "C. quinquefasciatus": 16,
+          "C. pipiens": 14
+        },
+        "median_local_confidence": 0.6763959527015686
+      }
+    },
+    "grouping_policy": "Phase II internal representations, CAMs, and gates are grouped by local FP32 six-class argmax predictions so internal activations and output predictions come from the exact same forward pass. Original predictions.csv remains untouched, changed recordings are retained in primary groups, and primary findings are cross-checked on the prediction-consistent (pred_agree == True) subset."
+  }
+}

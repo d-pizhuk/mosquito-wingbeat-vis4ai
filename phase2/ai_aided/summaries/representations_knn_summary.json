@@ -1,0 +1,1128 @@
+{
+  "methodology_notes": {
+    "similarity_metric": "Cosine similarity (L2-normalized pooled stage activations)",
+    "ordinary_vs_session_excluded_effect": "An. arabiensis (3,860) and An. gambiae (9,894) never share a recording session. In unbalanced k-NN, excluding same-session neighbors removes same-session within-species candidates, which mechanically increases the gambiae neighbor fraction for arabiensis queries and slightly reduces it for gambiae queries. Our primary metric pairs 1-to-1 class balancing with counterbalanced session exclusion across R=10 deterministic draws so every query faces an exact 50/50 true-species reference pool with zero same-session neighbors.",
+    "bootstrap_ci": "1,000-iteration cluster bootstrap resampling unique session_key clusters."
+  },
+  "stages": {
+    "input_mel": {
+      "ordinary_k15": {
+        "A->A": 0.4016,
+        "A->G": 0.67798,
+        "G->G": 0.85888,
+        "G->A": 0.54766,
+        "A->other": 0.3442,
+        "G->other": 0.6744
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.40448,
+        "A->G": 0.68163,
+        "G->G": 0.85768,
+        "G->A": 0.54498,
+        "A->other": 0.3471,
+        "G->other": 0.66845
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.24637,
+          "ci95_low": 0.23468,
+          "ci95_high": 0.25844
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.4829,
+          "ci95_low": 0.4661,
+          "ci95_high": 0.49881
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.73237,
+          "ci95_low": 0.71955,
+          "ci95_high": 0.74466
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.35132,
+          "ci95_low": 0.33264,
+          "ci95_high": 0.37238
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.2167,
+          "ci95_low": 0.18436,
+          "ci95_high": 0.2525
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.5425,
+          "ci95_low": 0.4694,
+          "ci95_high": 0.60987
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.23579,
+        "A->G": 0.48662,
+        "G->G": 0.7551,
+        "G->A": 0.35274,
+        "A->other": 0.21391,
+        "G->other": 0.55429
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.25564,
+        "A->G": 0.48062,
+        "G->G": 0.71811,
+        "G->A": 0.35306,
+        "A->other": 0.22475,
+        "G->other": 0.54464
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.24655,
+        "A->G": 0.49325,
+        "G->G": 0.73572,
+        "G->A": 0.35132,
+        "A->other": 0.21974,
+        "G->other": 0.54206
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.36817,
+        "A_to_G_mean": 0.47009,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.10192,
+          "ci95_low": 0.08207,
+          "ci95_high": 0.1211
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.37369,
+        "A_to_G_mean": 0.48265,
+        "mean_diff_AG_minus_AA": 0.10896
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.35825,
+        "A->G": 0.49374,
+        "G->G": 0.7339,
+        "G->A": 0.40097
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.35803,
+        "A->G": 0.46768,
+        "G->G": 0.67996,
+        "G->A": 0.38772
+      }
+    },
+    "stage1": {
+      "ordinary_k15": {
+        "A->A": 0.62187,
+        "A->G": 0.69098,
+        "G->G": 0.76591,
+        "G->A": 0.654,
+        "A->other": 0.61812,
+        "G->other": 0.67321
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.62374,
+        "A->G": 0.69275,
+        "G->G": 0.76512,
+        "G->A": 0.65285,
+        "A->other": 0.61848,
+        "G->other": 0.67083
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.40793,
+          "ci95_low": 0.40073,
+          "ci95_high": 0.41503
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.4774,
+          "ci95_low": 0.46567,
+          "ci95_high": 0.48971
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.57277,
+          "ci95_low": 0.56297,
+          "ci95_high": 0.58227
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.43678,
+          "ci95_low": 0.42217,
+          "ci95_high": 0.45044
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.39949,
+          "ci95_low": 0.37715,
+          "ci95_high": 0.42337
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.44762,
+          "ci95_low": 0.41637,
+          "ci95_high": 0.47673
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.39425,
+        "A->G": 0.46816,
+        "G->G": 0.58345,
+        "G->A": 0.43486,
+        "A->other": 0.39033,
+        "G->other": 0.46357
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.41796,
+        "A->G": 0.47859,
+        "G->G": 0.56397,
+        "G->A": 0.44044,
+        "A->other": 0.40254,
+        "G->other": 0.45583
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.40792,
+        "A->G": 0.47602,
+        "G->G": 0.57389,
+        "G->A": 0.43678,
+        "A->other": 0.39698,
+        "G->other": 0.44582
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.43694,
+        "A_to_G_mean": 0.48241,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.04547,
+          "ci95_low": 0.02635,
+          "ci95_high": 0.06319
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.42666,
+        "A_to_G_mean": 0.47745,
+        "mean_diff_AG_minus_AA": 0.05079
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.44223,
+        "A->G": 0.47758,
+        "G->G": 0.58617,
+        "G->A": 0.43649
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.44286,
+        "A->G": 0.48274,
+        "G->G": 0.59914,
+        "G->A": 0.43469
+      }
+    },
+    "stage2_pre_cbam": {
+      "ordinary_k15": {
+        "A->A": 0.50942,
+        "A->G": 0.70304,
+        "G->G": 0.81945,
+        "G->A": 0.61868,
+        "A->other": 0.48297,
+        "G->other": 0.67262
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.51158,
+        "A->G": 0.705,
+        "G->G": 0.8185,
+        "G->A": 0.61791,
+        "A->other": 0.48442,
+        "G->other": 0.67083
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.32143,
+          "ci95_low": 0.31198,
+          "ci95_high": 0.33135
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.49179,
+          "ci95_low": 0.47786,
+          "ci95_high": 0.50567
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.65043,
+          "ci95_low": 0.63925,
+          "ci95_high": 0.66101
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.40192,
+          "ci95_low": 0.3882,
+          "ci95_high": 0.41621
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.31072,
+          "ci95_low": 0.28229,
+          "ci95_high": 0.34281
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.47149,
+          "ci95_low": 0.42786,
+          "ci95_high": 0.51097
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.3018,
+        "A->G": 0.49049,
+        "G->G": 0.66977,
+        "G->A": 0.39305,
+        "A->other": 0.28946,
+        "G->other": 0.47357
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.33846,
+        "A->G": 0.49167,
+        "G->G": 0.63535,
+        "G->A": 0.41056,
+        "A->other": 0.31909,
+        "G->other": 0.4697
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.32142,
+        "A->G": 0.49252,
+        "G->G": 0.65252,
+        "G->A": 0.40192,
+        "A->other": 0.3127,
+        "G->other": 0.47594
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.38846,
+        "A_to_G_mean": 0.48614,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.09769,
+          "ci95_low": 0.08036,
+          "ci95_high": 0.1153
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.37798,
+        "A_to_G_mean": 0.49214,
+        "mean_diff_AG_minus_AA": 0.11416
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.39771,
+        "A->G": 0.49529,
+        "G->G": 0.66353,
+        "G->A": 0.41651
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.39803,
+        "A->G": 0.49426,
+        "G->G": 0.65996,
+        "G->A": 0.41515
+      }
+    },
+    "stage2_channel_gated": {
+      "ordinary_k15": {
+        "A->A": 0.52726,
+        "A->G": 0.70079,
+        "G->G": 0.81585,
+        "G->A": 0.63071,
+        "A->other": 0.49565,
+        "G->other": 0.65
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.52913,
+        "A->G": 0.70313,
+        "G->G": 0.81494,
+        "G->A": 0.6293,
+        "A->other": 0.4971,
+        "G->other": 0.64881
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.3366,
+          "ci95_low": 0.32693,
+          "ci95_high": 0.34634
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.48773,
+          "ci95_low": 0.47387,
+          "ci95_high": 0.50151
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.64184,
+          "ci95_low": 0.63166,
+          "ci95_high": 0.65152
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.41388,
+          "ci95_low": 0.39997,
+          "ci95_high": 0.42903
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.31413,
+          "ci95_low": 0.28545,
+          "ci95_high": 0.34696
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.44071,
+          "ci95_low": 0.40322,
+          "ci95_high": 0.47882
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.31304,
+        "A->G": 0.49007,
+        "G->G": 0.66251,
+        "G->A": 0.40019,
+        "A->other": 0.28902,
+        "G->other": 0.44518
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.35713,
+        "A->G": 0.49345,
+        "G->G": 0.62824,
+        "G->A": 0.4247,
+        "A->other": 0.32216,
+        "G->other": 0.45015
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.33674,
+        "A->G": 0.48964,
+        "G->G": 0.64374,
+        "G->A": 0.41388,
+        "A->other": 0.31709,
+        "G->other": 0.44485
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.40437,
+        "A_to_G_mean": 0.48393,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.07957,
+          "ci95_low": 0.06128,
+          "ci95_high": 0.09723
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.39748,
+        "A_to_G_mean": 0.48828,
+        "mean_diff_AG_minus_AA": 0.0908
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.41179,
+        "A->G": 0.49041,
+        "G->G": 0.6538,
+        "G->A": 0.42365
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.41231,
+        "A->G": 0.48834,
+        "G->G": 0.65261,
+        "G->A": 0.42556
+      }
+    },
+    "stage2_post_cbam": {
+      "ordinary_k15": {
+        "A->A": 0.52778,
+        "A->G": 0.70248,
+        "G->G": 0.81567,
+        "G->A": 0.63071,
+        "A->other": 0.49746,
+        "G->other": 0.65
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.52946,
+        "A->G": 0.70463,
+        "G->G": 0.81485,
+        "G->A": 0.62892,
+        "A->other": 0.49891,
+        "G->other": 0.64821
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.33625,
+          "ci95_low": 0.32662,
+          "ci95_high": 0.34608
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.48685,
+          "ci95_low": 0.47258,
+          "ci95_high": 0.50081
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.64209,
+          "ci95_low": 0.63196,
+          "ci95_high": 0.65187
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.41399,
+          "ci95_low": 0.40025,
+          "ci95_high": 0.42943
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.31402,
+          "ci95_low": 0.28504,
+          "ci95_high": 0.34635
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.44167,
+          "ci95_low": 0.40454,
+          "ci95_high": 0.47917
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.31254,
+        "A->G": 0.49055,
+        "G->G": 0.66239,
+        "G->A": 0.40061,
+        "A->other": 0.28957,
+        "G->other": 0.44643
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.357,
+        "A->G": 0.49343,
+        "G->G": 0.62814,
+        "G->A": 0.42447,
+        "A->other": 0.32248,
+        "G->other": 0.44771
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.33638,
+        "A->G": 0.48901,
+        "G->G": 0.64401,
+        "G->A": 0.41399,
+        "A->other": 0.31706,
+        "G->other": 0.44588
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.40444,
+        "A_to_G_mean": 0.48264,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.0782,
+          "ci95_low": 0.05963,
+          "ci95_high": 0.09599
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.39669,
+        "A_to_G_mean": 0.48739,
+        "mean_diff_AG_minus_AA": 0.0907
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.41086,
+        "A->G": 0.48931,
+        "G->G": 0.65391,
+        "G->A": 0.42381
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.4115,
+        "A->G": 0.48721,
+        "G->G": 0.6529,
+        "G->A": 0.42582
+      }
+    },
+    "stage3_pre_cbam": {
+      "ordinary_k15": {
+        "A->A": 0.34368,
+        "A->G": 0.71071,
+        "G->G": 0.89268,
+        "G->A": 0.54024,
+        "A->other": 0.33297,
+        "G->other": 0.68036
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.34663,
+        "A->G": 0.71519,
+        "G->G": 0.89188,
+        "G->A": 0.53679,
+        "A->other": 0.33587,
+        "G->other": 0.67679
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.20323,
+          "ci95_low": 0.19154,
+          "ci95_high": 0.21532
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.50999,
+          "ci95_low": 0.49535,
+          "ci95_high": 0.5247
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.78558,
+          "ci95_low": 0.77276,
+          "ci95_high": 0.79702
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.3314,
+          "ci95_low": 0.31842,
+          "ci95_high": 0.34595
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.20562,
+          "ci95_low": 0.17756,
+          "ci95_high": 0.23701
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.51946,
+          "ci95_low": 0.46191,
+          "ci95_high": 0.57607
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.18544,
+        "A->G": 0.51734,
+        "G->G": 0.802,
+        "G->A": 0.32787,
+        "A->other": 0.18772,
+        "G->other": 0.51875
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.21877,
+        "A->G": 0.5113,
+        "G->G": 0.77258,
+        "G->A": 0.34351,
+        "A->other": 0.21679,
+        "G->other": 0.52616
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.20328,
+        "A->G": 0.52039,
+        "G->G": 0.78969,
+        "G->A": 0.3314,
+        "A->other": 0.20723,
+        "G->other": 0.52255
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.30425,
+        "A_to_G_mean": 0.50117,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.19692,
+          "ci95_low": 0.178,
+          "ci95_high": 0.21649
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.28366,
+        "A_to_G_mean": 0.50969,
+        "mean_diff_AG_minus_AA": 0.22603
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.29507,
+        "A->G": 0.51639,
+        "G->G": 0.78926,
+        "G->A": 0.35821
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.29442,
+        "A->G": 0.50935,
+        "G->G": 0.76166,
+        "G->A": 0.35293
+      }
+    },
+    "stage3_channel_gated": {
+      "ordinary_k15": {
+        "A->A": 0.33909,
+        "A->G": 0.71482,
+        "G->G": 0.89605,
+        "G->A": 0.53948,
+        "A->other": 0.31087,
+        "G->other": 0.64464
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.34177,
+        "A->G": 0.71884,
+        "G->G": 0.8951,
+        "G->A": 0.53628,
+        "A->other": 0.31413,
+        "G->other": 0.63988
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.19902,
+          "ci95_low": 0.18803,
+          "ci95_high": 0.21065
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.52482,
+          "ci95_low": 0.50839,
+          "ci95_high": 0.53888
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.79277,
+          "ci95_low": 0.7805,
+          "ci95_high": 0.80382
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.3357,
+          "ci95_low": 0.32161,
+          "ci95_high": 0.35011
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.18062,
+          "ci95_low": 0.15711,
+          "ci95_high": 0.209
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.47857,
+          "ci95_low": 0.41582,
+          "ci95_high": 0.53474
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.18267,
+        "A->G": 0.5216,
+        "G->G": 0.80725,
+        "G->A": 0.31973,
+        "A->other": 0.16576,
+        "G->other": 0.49196
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.21509,
+        "A->G": 0.52143,
+        "G->G": 0.78136,
+        "G->A": 0.34549,
+        "A->other": 0.19726,
+        "G->other": 0.46595
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.19908,
+        "A->G": 0.53652,
+        "G->G": 0.79684,
+        "G->A": 0.3357,
+        "A->other": 0.18335,
+        "G->other": 0.48133
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.29148,
+        "A_to_G_mean": 0.51665,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.22517,
+          "ci95_low": 0.2063,
+          "ci95_high": 0.24432
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.27991,
+        "A_to_G_mean": 0.52443,
+        "mean_diff_AG_minus_AA": 0.24452
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.28867,
+        "A->G": 0.52804,
+        "G->G": 0.79671,
+        "G->A": 0.35124
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.28898,
+        "A->G": 0.51961,
+        "G->G": 0.76903,
+        "G->A": 0.34898
+      }
+    },
+    "stage3_post_cbam": {
+      "ordinary_k15": {
+        "A->A": 0.33898,
+        "A->G": 0.71445,
+        "G->G": 0.89602,
+        "G->A": 0.5396,
+        "A->other": 0.31014,
+        "G->other": 0.64405
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.3417,
+        "A->G": 0.71847,
+        "G->G": 0.89512,
+        "G->A": 0.53615,
+        "A->other": 0.31341,
+        "G->other": 0.63988
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.19903,
+          "ci95_low": 0.18802,
+          "ci95_high": 0.21066
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.52495,
+          "ci95_low": 0.50854,
+          "ci95_high": 0.5391
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.79277,
+          "ci95_low": 0.78051,
+          "ci95_high": 0.80383
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.33575,
+          "ci95_low": 0.32171,
+          "ci95_high": 0.35021
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.18065,
+          "ci95_low": 0.15724,
+          "ci95_high": 0.20924
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.47845,
+          "ci95_low": 0.41578,
+          "ci95_high": 0.53451
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.18263,
+        "A->G": 0.5216,
+        "G->G": 0.80726,
+        "G->A": 0.31973,
+        "A->other": 0.16554,
+        "G->other": 0.49179
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.21511,
+        "A->G": 0.52147,
+        "G->G": 0.78137,
+        "G->A": 0.34554,
+        "A->other": 0.19743,
+        "G->other": 0.46604
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.19909,
+        "A->G": 0.53666,
+        "G->G": 0.79684,
+        "G->A": 0.33575,
+        "A->other": 0.18339,
+        "G->other": 0.48121
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.29153,
+        "A_to_G_mean": 0.51674,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.22521,
+          "ci95_low": 0.20623,
+          "ci95_high": 0.2444
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.27975,
+        "A_to_G_mean": 0.52455,
+        "mean_diff_AG_minus_AA": 0.2448
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.28869,
+        "A->G": 0.52823,
+        "G->G": 0.79672,
+        "G->A": 0.3513
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.28899,
+        "A->G": 0.51974,
+        "G->G": 0.76905,
+        "G->A": 0.34908
+      }
+    },
+    "stage4": {
+      "ordinary_k15": {
+        "A->A": 0.1334,
+        "A->G": 0.74306,
+        "G->G": 0.9415,
+        "G->A": 0.35074,
+        "A->other": 0.24529,
+        "G->other": 0.68036
+      },
+      "session_excluded_unbalanced_k15": {
+        "A->A": 0.13486,
+        "A->G": 0.74614,
+        "G->G": 0.94089,
+        "G->A": 0.3483,
+        "A->other": 0.24638,
+        "G->other": 0.675
+      },
+      "balanced_session_excluded_k15_main": {
+        "A->A": {
+          "n": 2963,
+          "n_sessions": 194,
+          "mean": 0.06601,
+          "ci95_low": 0.06183,
+          "ci95_high": 0.07042
+        },
+        "A->G": {
+          "n": 713,
+          "n_sessions": 179,
+          "mean": 0.56712,
+          "ci95_low": 0.54956,
+          "ci95_high": 0.58379
+        },
+        "G->G": {
+          "n": 9261,
+          "n_sessions": 495,
+          "mean": 0.88564,
+          "ci95_low": 0.87676,
+          "ci95_high": 0.89376
+        },
+        "G->A": {
+          "n": 521,
+          "n_sessions": 241,
+          "mean": 0.18554,
+          "ci95_low": 0.17504,
+          "ci95_high": 0.19663
+        },
+        "A->other": {
+          "n": 184,
+          "n_sessions": 108,
+          "mean": 0.13685,
+          "ci95_low": 0.11468,
+          "ci95_high": 0.16036
+        },
+        "G->other": {
+          "n": 112,
+          "n_sessions": 88,
+          "mean": 0.51917,
+          "ci95_low": 0.44904,
+          "ci95_high": 0.58173
+        }
+      },
+      "balanced_session_excluded_k5_sensitivity": {
+        "A->A": 0.06541,
+        "A->G": 0.5667,
+        "G->G": 0.88881,
+        "G->A": 0.19228,
+        "A->other": 0.13261,
+        "G->other": 0.54964
+      },
+      "balanced_session_excluded_k30_sensitivity": {
+        "A->A": 0.06697,
+        "A->G": 0.57063,
+        "G->G": 0.88388,
+        "G->A": 0.1874,
+        "A->other": 0.13842,
+        "G->other": 0.50545
+      },
+      "prediction_consistent_subset_bal_sessex_k15": {
+        "A->A": 0.06598,
+        "A->G": 0.59764,
+        "G->G": 0.89172,
+        "G->A": 0.18554,
+        "A->other": 0.13754,
+        "G->other": 0.51958
+      },
+      "within_session_freq_matched_bal_sessex_k15": {
+        "n_pairs": 507,
+        "A_to_A_mean": 0.1008,
+        "A_to_G_mean": 0.55348,
+        "paired_diff_AG_minus_AA": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.45268,
+          "ci95_low": 0.42714,
+          "ci95_high": 0.47441
+        }
+      },
+      "cross_session_freq_snr_matched_bal_sessex_k15": {
+        "n_pairs": 711,
+        "A_to_A_mean": 0.08839,
+        "A_to_G_mean": 0.56677,
+        "mean_diff_AG_minus_AA": 0.47838
+      },
+      "overlap_550_900hz_bal_sessex_k15": {
+        "A->A": 0.08797,
+        "A->G": 0.55605,
+        "G->G": 0.8794,
+        "G->A": 0.184
+      },
+      "high_comb_f0_ge_650hz_bal_sessex_k15": {
+        "A->A": 0.08995,
+        "A->G": 0.54664,
+        "G->G": 0.85644,
+        "G->A": 0.18937
+      }
+    }
+  },
+  "full_spectrogram_vs_time_averaged_input_sensitivity": {
+    "n_balanced_subset": 2000,
+    "note": "Sensitivity check comparing 128-D time-averaged log-Mel against full 128x163 (20,864-D) flattened log-Mel under session-excluded cosine 15-NN on 1,000 true An. arabiensis (500 A->A, 500 A->G) and 1,000 true An. gambiae (500 G->G, 500 G->A).",
+    "per_outcome_group": {
+      "A->A": {
+        "n": 500,
+        "time_averaged_128d_gambiae_15nn": 0.42387,
+        "full_flattened_20864d_gambiae_15nn": 0.41933,
+        "diff_full_minus_time_avg": -0.00453
+      },
+      "A->G": {
+        "n": 500,
+        "time_averaged_128d_gambiae_15nn": 0.49227,
+        "full_flattened_20864d_gambiae_15nn": 0.45947,
+        "diff_full_minus_time_avg": -0.0328
+      },
+      "G->G": {
+        "n": 500,
+        "time_averaged_128d_gambiae_15nn": 0.62787,
+        "full_flattened_20864d_gambiae_15nn": 0.57413,
+        "diff_full_minus_time_avg": -0.05373
+      },
+      "G->A": {
+        "n": 500,
+        "time_averaged_128d_gambiae_15nn": 0.47413,
+        "full_flattened_20864d_gambiae_15nn": 0.456,
+        "diff_full_minus_time_avg": -0.01813
+      }
+    }
+  },
+  "projections_subset1000_metadata": {
+    "n_recordings": 1000,
+    "per_group_counts": {
+      "A->A": 250,
+      "A->G": 250,
+      "G->G": 250,
+      "G->A": 250
+    },
+    "stages_projected": [
+      "input_mel",
+      "stage1",
+      "stage2_post_cbam",
+      "stage3_post_cbam",
+      "stage4"
+    ],
+    "pca_variance_explained_on_l2_normalized": {
+      "input_mel": {
+        "pc1_var_explained": 0.3319,
+        "pc2_var_explained": 0.173,
+        "top2_cum_var_explained": 0.5049
+      },
+      "stage1": {
+        "pc1_var_explained": 0.5054,
+        "pc2_var_explained": 0.1508,
+        "top2_cum_var_explained": 0.6562
+      },
+      "stage2_post_cbam": {
+        "pc1_var_explained": 0.516,
+        "pc2_var_explained": 0.1482,
+        "top2_cum_var_explained": 0.6642
+      },
+      "stage3_post_cbam": {
+        "pc1_var_explained": 0.244,
+        "pc2_var_explained": 0.205,
+        "top2_cum_var_explained": 0.449
+      },
+      "stage4": {
+        "pc1_var_explained": 0.2603,
+        "pc2_var_explained": 0.0963,
+        "top2_cum_var_explained": 0.3566
+      }
+    },
+    "warning": "Each PCA and UMAP projection is fitted separately per stage. Axis orientations, scales, and 2D Euclidean distances are not directly comparable across stages; quantitative conclusions rely on original high-dimensional k-NN metrics."
+  },
+  "elapsed_seconds": 100.44
+}

@@ -1,0 +1,932 @@
+{
+  "snr_to_internals_investigation": {
+    "quartiles_all_arabiensis": {
+      "Q1_lowest": {
+        "n": 965,
+        "n_sessions": 190,
+        "session_snr_db_range": [
+          -6.02,
+          22.09
+        ],
+        "session_snr_db_median": 20.2,
+        "band_peak_hz_median": 758.46,
+        "comb_f0_hz_median": 735.35,
+        "local_A_to_G_rate": {
+          "n": 965,
+          "n_sessions": 190,
+          "mean": 0.20622,
+          "ci95_low": 0.17821,
+          "ci95_high": 0.23655
+        },
+        "orig_phase1_A_to_G_rate": 0.18549,
+        "local_margin_g_minus_a_all": {
+          "n": 965,
+          "n_sessions": 190,
+          "mean": -1.90174,
+          "ci95_low": -2.09432,
+          "ci95_high": -1.7064
+        },
+        "local_margin_g_minus_a_within_correct_AA": -2.8893,
+        "local_margin_g_minus_a_within_error_AG": 1.4235,
+        "knn_bal_sessex_k15_by_stage": {
+          "input_mel": {
+            "n": 965,
+            "n_sessions": 190,
+            "mean": 0.31288,
+            "ci95_low": 0.29894,
+            "ci95_high": 0.32691
+          },
+          "stage1": {
+            "n": 965,
+            "n_sessions": 190,
+            "mean": 0.43022,
+            "ci95_low": 0.42007,
+            "ci95_high": 0.44045
+          },
+          "stage2_post_cbam": {
+            "n": 965,
+            "n_sessions": 190,
+            "mean": 0.39552,
+            "ci95_low": 0.38479,
+            "ci95_high": 0.40621
+          },
+          "stage3_post_cbam": {
+            "n": 965,
+            "n_sessions": 190,
+            "mean": 0.30096,
+            "ci95_low": 0.28531,
+            "ci95_high": 0.31662
+          },
+          "stage4": {
+            "n": 965,
+            "n_sessions": 190,
+            "mean": 0.19458,
+            "ci95_low": 0.17533,
+            "ci95_high": 0.21503
+          }
+        },
+        "knn_stage4_within_correct_AA": 0.08545,
+        "cam_evidence_strength_mean_abs": {
+          "n": 965,
+          "n_sessions": 190,
+          "mean": 3.24953,
+          "ci95_low": 3.13671,
+          "ci95_high": 3.36779
+        },
+        "cam_evidence_strength_within_correct_AA": 3.56377,
+        "cam_top4_concentration": 0.52976,
+        "cam_row_unsigned_shares_0_to_3": [
+          0.16005,
+          0.20774,
+          0.41851,
+          0.2137
+        ],
+        "cam_row_raw_signed_0_to_3": [
+          -1.12627,
+          -1.38398,
+          -3.17755,
+          -1.86353
+        ]
+      },
+      "Q2": {
+        "n": 965,
+        "n_sessions": 191,
+        "session_snr_db_range": [
+          22.09,
+          23.9
+        ],
+        "session_snr_db_median": 22.94,
+        "band_peak_hz_median": 769.23,
+        "comb_f0_hz_median": 740.72,
+        "local_A_to_G_rate": {
+          "n": 965,
+          "n_sessions": 191,
+          "mean": 0.21451,
+          "ci95_low": 0.1819,
+          "ci95_high": 0.24765
+        },
+        "orig_phase1_A_to_G_rate": 0.19067,
+        "local_margin_g_minus_a_all": {
+          "n": 965,
+          "n_sessions": 191,
+          "mean": -2.13219,
+          "ci95_low": -2.33816,
+          "ci95_high": -1.92125
+        },
+        "local_margin_g_minus_a_within_correct_AA": -3.1488,
+        "local_margin_g_minus_a_within_error_AG": 1.2778,
+        "knn_bal_sessex_k15_by_stage": {
+          "input_mel": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.31244,
+            "ci95_low": 0.29598,
+            "ci95_high": 0.32901
+          },
+          "stage1": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.41472,
+            "ci95_low": 0.40564,
+            "ci95_high": 0.42395
+          },
+          "stage2_post_cbam": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.37426,
+            "ci95_low": 0.36311,
+            "ci95_high": 0.38664
+          },
+          "stage3_post_cbam": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.27369,
+            "ci95_low": 0.2568,
+            "ci95_high": 0.28969
+          },
+          "stage4": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.16821,
+            "ci95_low": 0.15156,
+            "ci95_high": 0.18644
+          }
+        },
+        "knn_stage4_within_correct_AA": 0.06955,
+        "cam_evidence_strength_mean_abs": {
+          "n": 965,
+          "n_sessions": 191,
+          "mean": 3.4471,
+          "ci95_low": 3.31111,
+          "ci95_high": 3.57906
+        },
+        "cam_evidence_strength_within_correct_AA": 3.85883,
+        "cam_top4_concentration": 0.53817,
+        "cam_row_unsigned_shares_0_to_3": [
+          0.14497,
+          0.17121,
+          0.44744,
+          0.23638
+        ],
+        "cam_row_raw_signed_0_to_3": [
+          -1.19491,
+          -1.39801,
+          -3.6398,
+          -2.24041
+        ]
+      },
+      "Q3": {
+        "n": 965,
+        "n_sessions": 191,
+        "session_snr_db_range": [
+          23.9,
+          26.56
+        ],
+        "session_snr_db_median": 25.07,
+        "band_peak_hz_median": 755.38,
+        "comb_f0_hz_median": 688.48,
+        "local_A_to_G_rate": {
+          "n": 965,
+          "n_sessions": 191,
+          "mean": 0.18549,
+          "ci95_low": 0.15701,
+          "ci95_high": 0.21628
+        },
+        "orig_phase1_A_to_G_rate": 0.16995,
+        "local_margin_g_minus_a_all": {
+          "n": 965,
+          "n_sessions": 191,
+          "mean": -2.33677,
+          "ci95_low": -2.53727,
+          "ci95_high": -2.11814
+        },
+        "local_margin_g_minus_a_within_correct_AA": -3.3144,
+        "local_margin_g_minus_a_within_error_AG": 1.563,
+        "knn_bal_sessex_k15_by_stage": {
+          "input_mel": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.2878,
+            "ci95_low": 0.26969,
+            "ci95_high": 0.30623
+          },
+          "stage1": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.42476,
+            "ci95_low": 0.41477,
+            "ci95_high": 0.43481
+          },
+          "stage2_post_cbam": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.36228,
+            "ci95_low": 0.34687,
+            "ci95_high": 0.37703
+          },
+          "stage3_post_cbam": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.25244,
+            "ci95_low": 0.23359,
+            "ci95_high": 0.2728
+          },
+          "stage4": {
+            "n": 965,
+            "n_sessions": 191,
+            "mean": 0.15944,
+            "ci95_low": 0.14271,
+            "ci95_high": 0.17824
+          }
+        },
+        "knn_stage4_within_correct_AA": 0.0602,
+        "cam_evidence_strength_mean_abs": {
+          "n": 965,
+          "n_sessions": 191,
+          "mean": 3.6194,
+          "ci95_low": 3.51025,
+          "ci95_high": 3.7298
+        },
+        "cam_evidence_strength_within_correct_AA": 3.95194,
+        "cam_top4_concentration": 0.53918,
+        "cam_row_unsigned_shares_0_to_3": [
+          0.13265,
+          0.15333,
+          0.49051,
+          0.22351
+        ],
+        "cam_row_raw_signed_0_to_3": [
+          -0.95942,
+          -1.33245,
+          -4.82415,
+          -2.17545
+        ]
+      },
+      "Q4_highest": {
+        "n": 965,
+        "n_sessions": 192,
+        "session_snr_db_range": [
+          26.57,
+          34.31
+        ],
+        "session_snr_db_median": 28.37,
+        "band_peak_hz_median": 726.15,
+        "comb_f0_hz_median": 515.14,
+        "local_A_to_G_rate": {
+          "n": 965,
+          "n_sessions": 192,
+          "mean": 0.13264,
+          "ci95_low": 0.10991,
+          "ci95_high": 0.15514
+        },
+        "orig_phase1_A_to_G_rate": 0.12021,
+        "local_margin_g_minus_a_all": {
+          "n": 965,
+          "n_sessions": 192,
+          "mean": -2.94718,
+          "ci95_low": -3.15994,
+          "ci95_high": -2.74605
+        },
+        "local_margin_g_minus_a_within_correct_AA": -3.7421,
+        "local_margin_g_minus_a_within_error_AG": 1.6307,
+        "knn_bal_sessex_k15_by_stage": {
+          "input_mel": {
+            "n": 965,
+            "n_sessions": 192,
+            "mean": 0.24145,
+            "ci95_low": 0.2215,
+            "ci95_high": 0.26114
+          },
+          "stage1": {
+            "n": 965,
+            "n_sessions": 192,
+            "mean": 0.41174,
+            "ci95_low": 0.39821,
+            "ci95_high": 0.42524
+          },
+          "stage2_post_cbam": {
+            "n": 965,
+            "n_sessions": 192,
+            "mean": 0.31997,
+            "ci95_low": 0.30348,
+            "ci95_high": 0.33729
+          },
+          "stage3_post_cbam": {
+            "n": 965,
+            "n_sessions": 192,
+            "mean": 0.20631,
+            "ci95_low": 0.18758,
+            "ci95_high": 0.22553
+          },
+          "stage4": {
+            "n": 965,
+            "n_sessions": 192,
+            "mean": 0.12557,
+            "ci95_low": 0.10981,
+            "ci95_high": 0.14063
+          }
+        },
+        "knn_stage4_within_correct_AA": 0.05098,
+        "cam_evidence_strength_mean_abs": {
+          "n": 965,
+          "n_sessions": 192,
+          "mean": 4.03125,
+          "ci95_low": 3.91608,
+          "ci95_high": 4.14795
+        },
+        "cam_evidence_strength_within_correct_AA": 4.34794,
+        "cam_top4_concentration": 0.54293,
+        "cam_row_unsigned_shares_0_to_3": [
+          0.12958,
+          0.15015,
+          0.52103,
+          0.19924
+        ],
+        "cam_row_raw_signed_0_to_3": [
+          -1.14442,
+          -1.67989,
+          -6.45146,
+          -2.45734
+        ]
+      }
+    },
+    "octiles_phase1_continuity": {
+      "bin_1": {
+        "n": 483,
+        "snr_median_db": 18.53,
+        "orig_A_to_G_pct": 18.01,
+        "local_A_to_G_pct": 19.88,
+        "stage4_knn_gambiae_share": 0.1997,
+        "mean_margin_g_minus_a": -1.8448
+      },
+      "bin_2": {
+        "n": 482,
+        "snr_median_db": 21.37,
+        "orig_A_to_G_pct": 19.09,
+        "local_A_to_G_pct": 21.37,
+        "stage4_knn_gambiae_share": 0.1895,
+        "mean_margin_g_minus_a": -1.9588
+      },
+      "bin_3": {
+        "n": 483,
+        "snr_median_db": 22.54,
+        "orig_A_to_G_pct": 18.01,
+        "local_A_to_G_pct": 20.29,
+        "stage4_knn_gambiae_share": 0.1687,
+        "mean_margin_g_minus_a": -2.0202
+      },
+      "bin_4": {
+        "n": 482,
+        "snr_median_db": 23.4,
+        "orig_A_to_G_pct": 20.12,
+        "local_A_to_G_pct": 22.61,
+        "stage4_knn_gambiae_share": 0.1678,
+        "mean_margin_g_minus_a": -2.2444
+      },
+      "bin_5": {
+        "n": 482,
+        "snr_median_db": 24.43,
+        "orig_A_to_G_pct": 17.84,
+        "local_A_to_G_pct": 19.92,
+        "stage4_knn_gambiae_share": 0.1657,
+        "mean_margin_g_minus_a": -2.2046
+      },
+      "bin_6": {
+        "n": 483,
+        "snr_median_db": 25.79,
+        "orig_A_to_G_pct": 16.15,
+        "local_A_to_G_pct": 17.18,
+        "stage4_knn_gambiae_share": 0.1532,
+        "mean_margin_g_minus_a": -2.4687
+      },
+      "bin_7": {
+        "n": 482,
+        "snr_median_db": 27.37,
+        "orig_A_to_G_pct": 13.07,
+        "local_A_to_G_pct": 14.52,
+        "stage4_knn_gambiae_share": 0.132,
+        "mean_margin_g_minus_a": -2.7267
+      },
+      "bin_8": {
+        "n": 483,
+        "snr_median_db": 29.74,
+        "orig_A_to_G_pct": 10.97,
+        "local_A_to_G_pct": 12.01,
+        "stage4_knn_gambiae_share": 0.1191,
+        "mean_margin_g_minus_a": -3.1672
+      }
+    },
+    "within_session_snr_control": {
+      "n_sessions_ge_6_clips": 193,
+      "n_clips_below_session_median": 1883,
+      "n_clips_above_or_eq_session_median": 1975,
+      "below_median_A_to_G_rate": 0.19968,
+      "above_median_A_to_G_rate": 0.17063,
+      "below_median_stage4_knn": 0.1785,
+      "above_median_stage4_knn": 0.14634,
+      "session_paired_diff_low_minus_high_A_to_G_rate": {
+        "n": 193,
+        "n_sessions": 193,
+        "mean": 0.03287,
+        "ci95_low": 0.00677,
+        "ci95_high": 0.05678
+      },
+      "session_paired_diff_low_minus_high_margin_g_minus_a": {
+        "n": 193,
+        "n_sessions": 193,
+        "mean": 0.51384,
+        "ci95_low": 0.34206,
+        "ci95_high": 0.67359
+      },
+      "session_paired_diff_low_minus_high_stage4_knn": {
+        "n": 193,
+        "n_sessions": 193,
+        "mean": 0.03412,
+        "ci95_low": 0.01739,
+        "ci95_high": 0.04934
+      },
+      "session_paired_diff_low_minus_high_abs_cam_strength": {
+        "n": 193,
+        "n_sessions": 193,
+        "mean": -0.40853,
+        "ci95_low": -0.50786,
+        "ci95_high": -0.30189
+      },
+      "session_paired_diff_low_minus_high_band_peak_hz": {
+        "n": 193,
+        "n_sessions": 193,
+        "mean": 20.45317,
+        "ci95_low": 6.54934,
+        "ci95_high": 34.71564
+      }
+    },
+    "frequency_controlled_650_850hz": {
+      "band_peak_window_hz": [
+        650.0,
+        850.0
+      ],
+      "n_arabiensis_in_window": 1781,
+      "Q1_lowest": {
+        "n": 446,
+        "n_sessions": 164,
+        "session_snr_db_range": [
+          7.23,
+          21.58
+        ],
+        "session_snr_db_median": 19.8,
+        "band_peak_hz_median": 773.85,
+        "comb_f0_hz_median": 774.41,
+        "local_A_to_G_rate": {
+          "n": 446,
+          "n_sessions": 164,
+          "mean": 0.25561,
+          "ci95_low": 0.21502,
+          "ci95_high": 0.30373
+        },
+        "orig_phase1_A_to_G_rate": 0.22197,
+        "local_margin_g_minus_a_all": {
+          "n": 446,
+          "n_sessions": 164,
+          "mean": -1.26427,
+          "ci95_low": -1.50396,
+          "ci95_high": -1.03139
+        },
+        "local_margin_g_minus_a_within_correct_AA": -2.1957,
+        "local_margin_g_minus_a_within_error_AG": 1.2981,
+        "knn_bal_sessex_k15_by_stage": {
+          "input_mel": {
+            "n": 446,
+            "n_sessions": 164,
+            "mean": 0.36886,
+            "ci95_low": 0.35357,
+            "ci95_high": 0.38475
+          },
+          "stage1": {
+            "n": 446,
+            "n_sessions": 164,
+            "mean": 0.4429,
+            "ci95_low": 0.43048,
+            "ci95_high": 0.45629
+          },
+          "stage2_post_cbam": {
+            "n": 446,
+            "n_sessions": 164,
+            "mean": 0.42567,
+            "ci95_low": 0.41376,
+            "ci95_high": 0.43775
+          },
+          "stage3_post_cbam": {
+            "n": 446,
+            "n_sessions": 164,
+            "mean": 0.34904,
+            "ci95_low": 0.33154,
+            "ci95_high": 0.36741
+          },
+          "stage4": {
+            "n": 446,
+            "n_sessions": 164,
+            "mean": 0.22649,
+            "ci95_low": 0.2012,
+            "ci95_high": 0.2537
+          }
+        },
+        "knn_stage4_within_correct_AA": 0.10988,
+        "cam_evidence_strength_mean_abs": {
+          "n": 446,
+          "n_sessions": 164,
+          "mean": 2.74803,
+          "ci95_low": 2.59298,
+          "ci95_high": 2.89538
+        },
+        "cam_evidence_strength_within_correct_AA": 2.97039,
+        "cam_top4_concentration": 0.51964,
+        "cam_row_unsigned_shares_0_to_3": [
+          0.15784,
+          0.20773,
+          0.37842,
+          0.25601
+        ],
+        "cam_row_raw_signed_0_to_3": [
+          -0.45027,
+          -0.69287,
+          -1.89416,
+          -1.96416
+        ]
+      },
+      "Q4_highest": {
+        "n": 445,
+        "n_sessions": 167,
+        "session_snr_db_range": [
+          25.36,
+          33.09
+        ],
+        "session_snr_db_median": 27.02,
+        "band_peak_hz_median": 783.08,
+        "comb_f0_hz_median": 780.27,
+        "local_A_to_G_rate": {
+          "n": 445,
+          "n_sessions": 167,
+          "mean": 0.2382,
+          "ci95_low": 0.19565,
+          "ci95_high": 0.28572
+        },
+        "orig_phase1_A_to_G_rate": 0.21348,
+        "local_margin_g_minus_a_all": {
+          "n": 445,
+          "n_sessions": 167,
+          "mean": -1.52892,
+          "ci95_low": -1.76246,
+          "ci95_high": -1.27837
+        },
+        "local_margin_g_minus_a_within_correct_AA": -2.5285,
+        "local_margin_g_minus_a_within_error_AG": 1.5365,
+        "knn_bal_sessex_k15_by_stage": {
+          "input_mel": {
+            "n": 445,
+            "n_sessions": 167,
+            "mean": 0.39593,
+            "ci95_low": 0.3748,
+            "ci95_high": 0.41755
+          },
+          "stage1": {
+            "n": 445,
+            "n_sessions": 167,
+            "mean": 0.47994,
+            "ci95_low": 0.46318,
+            "ci95_high": 0.4968
+          },
+          "stage2_post_cbam": {
+            "n": 445,
+            "n_sessions": 167,
+            "mean": 0.44631,
+            "ci95_low": 0.42882,
+            "ci95_high": 0.46374
+          },
+          "stage3_post_cbam": {
+            "n": 445,
+            "n_sessions": 167,
+            "mean": 0.33754,
+            "ci95_low": 0.31664,
+            "ci95_high": 0.35888
+          },
+          "stage4": {
+            "n": 445,
+            "n_sessions": 167,
+            "mean": 0.1916,
+            "ci95_low": 0.1666,
+            "ci95_high": 0.21833
+          }
+        },
+        "knn_stage4_within_correct_AA": 0.07684,
+        "cam_evidence_strength_mean_abs": {
+          "n": 445,
+          "n_sessions": 167,
+          "mean": 3.22897,
+          "ci95_low": 3.11164,
+          "ci95_high": 3.35327
+        },
+        "cam_evidence_strength_within_correct_AA": 3.53097,
+        "cam_top4_concentration": 0.52323,
+        "cam_row_unsigned_shares_0_to_3": [
+          0.1257,
+          0.13561,
+          0.42245,
+          0.31624
+        ],
+        "cam_row_raw_signed_0_to_3": [
+          0.11858,
+          -0.53996,
+          -2.55843,
+          -3.08024
+        ]
+      }
+    }
+  },
+  "cam_normalized_logmel_occlusion": {
+    "n_clips_evaluated": 1314,
+    "unmodified_split_forward_max_abs_logit_diff": 0.0,
+    "mask_geometry": {
+      "mel_bins_height": 32,
+      "time_frames_width": 27,
+      "equal_area_pixels": 864,
+      "spectrogram_area_fraction": 0.04141,
+      "col_frame_starts": [
+        0,
+        27,
+        54,
+        82,
+        109,
+        136
+      ],
+      "db_floor_minus80_normalized_channel_values": [
+        -2.117904,
+        -2.035714,
+        -1.804444
+      ]
+    },
+    "caveat": "Each 32x27 mask covers an identical rectangular area in normalized log-Mel space, approximating one 4x6 Stage-4 cell center. Because CNN receptive fields overlap widely and rectangular -80 dB patches create out-of-distribution spectral edges, results measure model logit-margin sensitivity under artificial perturbation rather than real-world acoustic causality.",
+    "all_evaluated_clips": {
+      "n": 1314,
+      "frac_with_strictly_positive_cell": 1.0,
+      "frac_with_strictly_negative_cell": 0.9505,
+      "mask_max_positive_cell_delta_margin": {
+        "n": 1314,
+        "n_sessions": 382,
+        "mean": -0.19173,
+        "ci95_low": -0.23191,
+        "ci95_high": -0.14782,
+        "median": -0.11247,
+        "frac_decreased_margin_as_hypothesized": 0.586,
+        "when_cell_strictly_positive_mean": -0.19173
+      },
+      "mask_min_negative_cell_delta_margin": {
+        "n": 1314,
+        "n_sessions": 382,
+        "mean": 0.55689,
+        "ci95_low": 0.52287,
+        "ci95_high": 0.58989,
+        "median": 0.44583,
+        "frac_increased_margin_as_hypothesized": 0.8257,
+        "when_cell_strictly_negative_mean": 0.58258
+      },
+      "mask_lowest_abs_cell_delta_margin": {
+        "n": 1314,
+        "n_sessions": 382,
+        "mean": 0.1111,
+        "ci95_low": 0.08889,
+        "ci95_high": 0.13197,
+        "median": 0.08123
+      },
+      "mask_random_5controls_mean_delta_margin": {
+        "n": 1314,
+        "n_sessions": 382,
+        "mean": 0.10513,
+        "ci95_low": 0.08996,
+        "ci95_high": 0.11897,
+        "median": 0.08303,
+        "per_random_draw_means": [
+          0.10087,
+          0.1299,
+          0.09956,
+          0.09622,
+          0.09909
+        ]
+      },
+      "sensitivity_clip_median_fill": {
+        "mask_max_positive_mean_delta": -0.18914,
+        "mask_min_negative_mean_delta": 0.59272
+      }
+    },
+    "by_local_outcome_group": {
+      "A->A": {
+        "n": 507,
+        "frac_with_strictly_positive_cell": 1.0,
+        "frac_with_strictly_negative_cell": 1.0,
+        "mask_max_positive_cell_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": -0.00485,
+          "ci95_low": -0.05534,
+          "ci95_high": 0.04832,
+          "median": 0.00268,
+          "frac_decreased_margin_as_hypothesized": 0.4931,
+          "when_cell_strictly_positive_mean": -0.00485
+        },
+        "mask_min_negative_cell_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.71244,
+          "ci95_low": 0.65239,
+          "ci95_high": 0.7714,
+          "median": 0.69153,
+          "frac_increased_margin_as_hypothesized": 0.858,
+          "when_cell_strictly_negative_mean": 0.71244
+        },
+        "mask_lowest_abs_cell_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.11126,
+          "ci95_low": 0.07417,
+          "ci95_high": 0.14851,
+          "median": 0.06121
+        },
+        "mask_random_5controls_mean_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.20958,
+          "ci95_low": 0.1841,
+          "ci95_high": 0.23429,
+          "median": 0.17129,
+          "per_random_draw_means": [
+            0.19232,
+            0.24097,
+            0.20214,
+            0.20313,
+            0.20935
+          ]
+        },
+        "sensitivity_clip_median_fill": {
+          "mask_max_positive_mean_delta": -0.02803,
+          "mask_min_negative_mean_delta": 0.8176
+        }
+      },
+      "A->G": {
+        "n": 507,
+        "frac_with_strictly_positive_cell": 1.0,
+        "frac_with_strictly_negative_cell": 0.9763,
+        "mask_max_positive_cell_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": -0.44892,
+          "ci95_low": -0.53039,
+          "ci95_high": -0.36225,
+          "median": -0.35956,
+          "frac_decreased_margin_as_hypothesized": 0.7041,
+          "when_cell_strictly_positive_mean": -0.44892
+        },
+        "mask_min_negative_cell_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.44308,
+          "ci95_low": 0.39814,
+          "ci95_high": 0.48564,
+          "median": 0.37062,
+          "frac_increased_margin_as_hypothesized": 0.8087,
+          "when_cell_strictly_negative_mean": 0.45055
+        },
+        "mask_lowest_abs_cell_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.10997,
+          "ci95_low": 0.07488,
+          "ci95_high": 0.14527,
+          "median": 0.10129
+        },
+        "mask_random_5controls_mean_delta_margin": {
+          "n": 507,
+          "n_sessions": 167,
+          "mean": 0.02555,
+          "ci95_low": 0.00404,
+          "ci95_high": 0.04759,
+          "median": 0.02821,
+          "per_random_draw_means": [
+            0.01877,
+            0.05317,
+            0.01158,
+            0.03489,
+            0.00933
+          ]
+        },
+        "sensitivity_clip_median_fill": {
+          "mask_max_positive_mean_delta": -0.40949,
+          "mask_min_negative_mean_delta": 0.43167
+        }
+      },
+      "G->G": {
+        "n": 150,
+        "frac_with_strictly_positive_cell": 1.0,
+        "frac_with_strictly_negative_cell": 0.6467,
+        "mask_max_positive_cell_delta_margin": {
+          "n": 150,
+          "n_sessions": 128,
+          "mean": -0.13177,
+          "ci95_low": -0.19949,
+          "ci95_high": -0.06311,
+          "median": -0.04624,
+          "frac_decreased_margin_as_hypothesized": 0.5667,
+          "when_cell_strictly_positive_mean": -0.13177
+        },
+        "mask_min_negative_cell_delta_margin": {
+          "n": 150,
+          "n_sessions": 128,
+          "mean": 0.24004,
+          "ci95_low": 0.17577,
+          "ci95_high": 0.3063,
+          "median": 0.13147,
+          "frac_increased_margin_as_hypothesized": 0.7333,
+          "when_cell_strictly_negative_mean": 0.34553
+        },
+        "mask_lowest_abs_cell_delta_margin": {
+          "n": 150,
+          "n_sessions": 128,
+          "mean": 0.1052,
+          "ci95_low": 0.05452,
+          "ci95_high": 0.1565,
+          "median": 0.0685
+        },
+        "mask_random_5controls_mean_delta_margin": {
+          "n": 150,
+          "n_sessions": 128,
+          "mean": -0.01969,
+          "ci95_low": -0.04574,
+          "ci95_high": 0.00554,
+          "median": -0.00425,
+          "per_random_draw_means": [
+            -0.00275,
+            0.02119,
+            -0.04067,
+            -0.01419,
+            -0.06202
+          ]
+        },
+        "sensitivity_clip_median_fill": {
+          "mask_max_positive_mean_delta": -0.14464,
+          "mask_min_negative_mean_delta": 0.22512
+        }
+      },
+      "G->A": {
+        "n": 150,
+        "frac_with_strictly_positive_cell": 1.0,
+        "frac_with_strictly_negative_cell": 1.0,
+        "mask_max_positive_cell_delta_margin": {
+          "n": 150,
+          "n_sessions": 115,
+          "mean": -0.01403,
+          "ci95_low": -0.12468,
+          "ci95_high": 0.10505,
+          "median": -0.04785,
+          "frac_decreased_margin_as_hypothesized": 0.52,
+          "when_cell_strictly_positive_mean": -0.01403
+        },
+        "mask_min_negative_cell_delta_margin": {
+          "n": 150,
+          "n_sessions": 115,
+          "mean": 0.73262,
+          "ci95_low": 0.62164,
+          "ci95_high": 0.85911,
+          "median": 0.71604,
+          "frac_increased_margin_as_hypothesized": 0.8667,
+          "when_cell_strictly_negative_mean": 0.73262
+        },
+        "mask_lowest_abs_cell_delta_margin": {
+          "n": 150,
+          "n_sessions": 115,
+          "mean": 0.12032,
+          "ci95_low": 0.03582,
+          "ci95_high": 0.20168,
+          "median": 0.0868
+        },
+        "mask_random_5controls_mean_delta_margin": {
+          "n": 150,
+          "n_sessions": 115,
+          "mean": 0.14585,
+          "ci95_low": 0.10352,
+          "ci95_high": 0.19028,
+          "median": 0.13958,
+          "per_random_draw_means": [
+            0.17285,
+            0.12256,
+            0.19042,
+            0.05255,
+            0.1909
+          ]
+        },
+        "sensitivity_clip_median_fill": {
+          "mask_max_positive_mean_delta": -0.03345,
+          "mask_min_negative_mean_delta": 0.74461
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 1004.74
+}

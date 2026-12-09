@@ -2,13 +2,20 @@
 
 We analyzed the model's predictions on **55,914 test recordings** from the WINGBEATS dataset, which contains six mosquito species. We also looked at some of the recordings and their characteristics. Our goal was to understand **where the model makes mistakes and what might be related to them**, rather than only looking at the overall accuracy.
 
-## 1. Dataset and accuracy across species
+Our analysis is organized around four Phase I research questions:
+
+- **P1-RQ1 — Species confusion:** Which mosquito species does the model confuse most frequently, and are mistakes more common between closely related species?
+- **P1-RQ2 — Prediction confidence:** How confident is the model when it makes incorrect predictions?
+- **P1-RQ3 — Recording characteristics:** Which characteristics of mosquito recordings are associated with classification errors, especially when *An. arabiensis* is predicted as *An. gambiae*?
+- **P1-RQ4 — Recording sessions:** Does classification performance vary across recording sessions?
+
+## 1. Dataset and accuracy across species (Context for P1-RQ1)
 
 The six species are not equally represented in the dataset. The model also does not perform equally well on all of them: there is a difference of about **20 percentage points** between the species with the highest and lowest test accuracy.
 
 The two species with the fewest recordings also have the lowest accuracy. This suggests that the number of recordings might matter, but we cannot say that it is the reason for the difference.
 
-## 2. Which species does the model confuse the most?
+## 2. P1-RQ1 — Which species does the model confuse the most?
 
 The biggest problem is **An. arabiensis being predicted as An. gambiae**. This happens in **16.7%** of *An. arabiensis* test recordings. In the opposite direction, *An. gambiae* is predicted as *An. arabiensis* in only **6.3%** of cases. So the confusion is not equally strong in both directions.
 
@@ -16,13 +23,13 @@ Another common mistake is **Ae. albopictus being predicted as Ae. aegypti**, whi
 
 We also grouped mistakes by how closely related the species are. The most common mistakes are between species from the same genus or subfamily. The **eight most common confusion pairs** are within the same subfamily, and the **four most common pairs** are within the same genus. We saw a similar pattern for high-confidence mistakes. This suggests that related species may be harder for the model to distinguish.
 
-## 3. Can the model be confident and still be wrong?
+## 3. P1-RQ2 — Can the model be confident and still be wrong?
 
 Yes. When we compared correct and incorrect predictions, we saw that **wrong predictions usually have lower confidence**. However, the model can still make mistakes with high confidence.
 
 Across the test set, there were **1,113 incorrect predictions with at least 80% confidence**. Even among these confident mistakes, related species were often confused with each other. So high confidence does not always mean that a prediction is correct.
 
-## 4. Do recording characteristics affect the mistakes?
+## 4. P1-RQ3 — Do recording characteristics affect the mistakes?
 
 We focused mainly on *An. arabiensis* recordings that were incorrectly predicted as *An. gambiae*.
 
@@ -48,7 +55,7 @@ This gave one of our clearest results. In the lower estimated-SNR groups (**1-5*
 
 This suggests that recordings with lower estimated SNR are harder for the model to classify. However, **SNR is only an estimate**: the quietest parts of a session might still contain mosquito sounds. We therefore cannot say for sure that background noise caused these mistakes.
 
-## 5. Does performance differ between recording sessions?
+## 5. P1-RQ4 — Does performance differ between recording sessions?
 
 Yes, **accuracy varies between recording sessions**. Some sessions had noticeably lower accuracy than others, and we found groups of sessions or dates where the model seemed to perform worse.
 
